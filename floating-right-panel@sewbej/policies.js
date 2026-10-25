@@ -14,7 +14,7 @@ PolicyBase.prototype = {
     },
     enable: function() {},
     disable: function() {},
-    is_transparent: function(panel) {
+    is_floating: function(panel) {
         return true;
     }
 };
@@ -33,8 +33,8 @@ MaximizedPolicy.prototype = {
         this._settings = null;
 
         let n_monitors = global.screen.get_n_monitors();
-        this.transparent = new Array(n_monitors);
-        while (n_monitors--) this.transparent[n_monitors] = true;
+        this.floating = new Array(n_monitors);
+        while (n_monitors--) this.floating[n_monitors] = true;
     },
 
     enable: function() {
@@ -57,8 +57,8 @@ MaximizedPolicy.prototype = {
         this.controller = null;
     },
 
-    is_transparent: function(panel) {
-        return this.transparent[panel.monitorIndex];
+    is_floating: function(panel) {
+        return this.floating[panel.monitorIndex];
     },
 
     _set_up_startup_signals: function() {
@@ -83,8 +83,8 @@ MaximizedPolicy.prototype = {
             this._signals.connect(win, "focus", this._on_desktop_focused, this);
         } else if(this._is_window_maximized(win)) {
             let monitor = win.get_monitor();
-            if(this.transparent[monitor]) {
-                this.transparent[monitor] = false;
+            if(this.floating[monitor]) {
+                this.floating[monitor] = false;
                 this.controller.on_state_change(monitor);
             }
         }
@@ -123,8 +123,8 @@ _is_window_maximized: function(win) {
     _on_window_appeared: function(wm, win) {
         let metawin = win.get_meta_window();
         let monitor = metawin.get_monitor();
-        if(this._is_window_maximized(metawin) && this.transparent[monitor]) {
-            this.transparent[monitor] = false;
+        if(this._is_window_maximized(metawin) && this.floating[monitor]) {
+            this.floating[monitor] = false;
             this.controller.on_state_change(monitor);
         }
     },
@@ -145,7 +145,7 @@ _is_window_maximized: function(win) {
     _on_desktop_focused: function(desktop) {
         if(desktop.get_window_type() !== Meta.WindowType.DESKTOP) return;
         let monitor = desktop.get_monitor();
-        this.transparent[monitor] = true;
+        this.floating[monitor] = true;
         this.controller.on_state_change(monitor);
 
         const focus_lost = (display) => {
@@ -169,8 +169,8 @@ _is_window_maximized: function(win) {
 
     lookup_windows_state: function(monitor) {
         let maximized = this._any_maximized_window(monitor);
-        if(maximized === this.transparent[monitor]) {
-            this.transparent[monitor] = !maximized;
+        if(maximized === this.floating[monitor]) {
+            this.floating[monitor] = !maximized;
             this.controller.on_state_change(monitor);
         }
     },
