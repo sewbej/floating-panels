@@ -18,7 +18,8 @@
       "type": "page",
       "title": "Behavior",
       "sections": [
-        "section-behavior"
+        "section-behavior",
+        "section-animation"
       ]
     },
     "page3": {
@@ -63,6 +64,18 @@
         "window-maximized",
         "panel-height-note",
         "panel-height"
+      ]
+    },
+    "section-animation": {
+      "type": "section",
+      "title": "Animations",
+      "dependency": "window-maximized",
+      "keys": [
+        "animation-enable",
+        "easing-in",
+        "animation-time-in",
+        "easing-out",
+        "animation-time-out"
       ]
     },
     "section-about": {
@@ -123,10 +136,13 @@
     "description": "Border color"
   },
   "opacity-level": {
-    "type": "scale",
-    "description": "Opacity",
+    "type": "custom",
+    "file": "CustomWidgets.py",
+    "widget": "LabeledScale",
+    "description": "  Opacity",
+    "left-label": "transparent",
+    "right-label": "   opaque",
     "dependency": "panel-theme=predefined",
-    "show-value": false,
     "min": 0,
     "max": 1,
     "step": 0.1,
@@ -222,10 +238,13 @@
     "description": "Disable the floating panel when a window is maximized"
   },
   "panel-height": {
-    "type": "scale",
-    "description": "                                        Panel height when a window is maximized\nsmallest                                                                                                                        same as floating",
+    "type": "custom",
+    "file": "CustomWidgets.py",
+    "widget": "LabeledScale",
+    "description": "Panel height when a window is maximized",
+    "left-label": "smallest    ",
+    "right-label": "same as floating",
     "dependency": "window-maximized",
-    "show-value": false,
     "min": 0,
     "max": 100,
     "step": 1,
@@ -236,9 +255,70 @@
     "dependency": "window-maximized",
     "description": "Cinnamon's panel height setting is locked while this option is on. Turn it off to change the panel height."
   },
+  "animation-enable": {
+    "type": "switch",
+    "default": true,
+    "description": "Enable animations"
+  },
+  "animation-time-in": {
+    "type": "custom",
+    "file": "CustomWidgets.py",
+    "widget": "LabeledScale",
+    "dependency": "animation-enable",
+    "default": -900,
+    "min": -1600,
+    "max": -200,
+    "step": 10,
+    "description": "Float-in animation speed",
+    "left-label": "slow",
+    "right-label": "fast",
+    "tooltip": "Animation speed when the panel becomes floating."
+  },
+  "animation-time-out": {
+    "type": "custom",
+    "file": "CustomWidgets.py",
+    "widget": "LabeledScale",
+    "dependency": "animation-enable",
+    "default": -900,
+    "min": -1600,
+    "max": -200,
+    "step": 10,
+    "description": "Float-out animation speed",
+    "left-label": "slow",
+    "right-label": "fast",
+    "tooltip": "Animation speed when the panel stops floating."
+  },
+  "easing-in": {
+    "type": "combobox",
+    "dependency": "animation-enable",
+    "default": "smooth",
+    "description": "Float-in animation style",
+    "tooltip": "Curve of the animation when the panel becomes floating.",
+    "options": {
+      "Smooth": "smooth",
+      "Elastic": "elastic",
+      "Springy": "springy",
+      "Detachment": "detachment",
+      "Bounce": "bounce"
+    }
+  },
+  "easing-out": {
+    "type": "combobox",
+    "dependency": "animation-enable",
+    "default": "smooth",
+    "description": "Float-out animation style",
+    "tooltip": "Curve of the animation when the panel stops floating.",
+    "options": {
+      "Smooth": "smooth",
+      "Momentum": "momentum",
+      "Slide": "slide",
+      "Delayed": "delayed",
+      "Bounce": "bounce"
+    }
+  },
   "about-label": {
     "type": "label",
-    "description": "Floating bottom panel\n\nVersion 3.1"
+    "description": "Floating bottom panel\n\nVersion 3.2"
   },
   "website_btn": {
     "type": "button",
