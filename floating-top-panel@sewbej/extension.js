@@ -10,8 +10,28 @@ const Settings = imports.ui.settings;
 const St = imports.gi.St;
 const Util = imports.misc.util;
 const SignalManager = imports.misc.signalManager;
+const Tweener = imports.ui.tweener;
 
 let Filter, Policies, PanelSize;
+
+const EASINGS_IN = {
+	"smooth": "easeOutCubic",
+	"elastic": "easeOutElastic",
+	"springy": cubicBezier(0, 1.9, 0.9, 1.9),
+	"detachment": easeDetachment,
+	"bounce": "easeOutBounce"
+};
+
+const EASINGS_OUT = {
+	"smooth": "easeOutCubic",
+	"momentum": cubicBezier(0.9, -1.9, 0.9, -0.9),
+	"slide": cubicBezier(1, 0.1, 0.8, 1),
+	"delayed": "easeInOutElastic",
+	"bounce": "easeOutBounce"
+};
+
+const ELASTIC_SPLIT = "easeOutCubic";
+const DETACHMENT_SPLIT = cubicBezier(0.16, 1, 0.16, 1);
 
 if (typeof require !== "undefined") {
 	Filter = require("./filter");
@@ -42,6 +62,7 @@ MyExtension.prototype = {
 		this._panel_status = new Map();
 		
 		this._panel_original_style = new Map();
+		this._panel_tweens = new Map();
 		
 		this._filter = new Filter.PanelFilter();
 		this.policy = new Policies.MaximizedPolicy(this);
@@ -69,12 +90,6 @@ MyExtension.prototype = {
 			"border-color",
 			"border_color",
 			this.on_settings_changed_color.bind(this)
-		);
-		
-		this.settings.bind(
-			"opacity-level",
-			"opacity_level",
-			this.on_settings_changed_opacity.bind(this)
 		);
 		
 		this.settings.bind(
@@ -150,10 +165,30 @@ MyExtension.prototype = {
 		);
 		
 		this.settings.bind(
-			"panel-height",
-			"panel_height",
-			this.on_panel_height_changed.bind(this)
+			"animation-enable",
+			"enableAnimation",
+			null
 		);
+		
+		this.settings.bind(
+			"easing-in",
+			"easing_in",
+			null
+		);
+		
+		this.settings.bind(
+			"easing-out",
+			"easing_out",
+			null
+		);
+		
+		this.panel_height = this.settings.getValue("panel-height");
+		
+		this.opacity_level = this.settings.getValue("opacity-level");
+		
+		this.animation_time_in = this.settings.getValue("animation-time-in");
+		
+		this.animation_time_out = this.settings.getValue("animation-time-out");
 		
 		this._classname = this._build_classname();
 		
@@ -201,12 +236,28 @@ MyExtension.prototype = {
 				this.on_monitors_changed,
 				this
 			);
+			
+			this._signals.connect(
+				this.settings,
+				"changed::panel-height",
+				this.on_panel_height_changed,
+				this
+			);
+			
+			this._signals.connect(
+				this.settings,
+				"changed::opacity-level",
+				this.on_settings_changed_opacity,
+				this
+			);
+			
 		}
 	},
 	
 	disable: function() {
+		this._stop_all_tweens();
 		Main.getPanels().forEach(p => {
-			this.make_transparent(p, false);
+			this.set_floating(p, false, true);
 		});
 		
 		this._panel_status.clear();
@@ -243,48 +294,151 @@ MyExtension.prototype = {
 	},
 	
 	// --------------------------------------------------
-	// opacity Logic
+	// floating Logic
 	// --------------------------------------------------
 	on_state_change: function(monitor) {
 		this._filter.for_each_panel(panel => {
-			this.make_transparent(
+			this.set_floating(
 				panel,
-				this.policy.is_transparent(panel)
+				this.policy.is_floating(panel)
 			);
 		}, monitor);
 	},
 	
-	make_transparent: function(panel, transparent) {
+	_gap_style: function(gap, exiting, gap2, gapB) {
+		const full = Number(this.gapSize) || 0;
+		
+		if (!this.enableAnimation || !this.enablePanelSize) {
+			gap = full;
+			gap2 = undefined;
+			gapB = undefined;
+		}
+		
+		const side = (gap2 === undefined) ? gap : gap2;
+		const detachmentGap = (gapB === undefined) ? gap : gapB;
+		const top = exiting ? 0 : gap;
+		const bottom = exiting ? 0 : Math.max(0, full - detachmentGap);
+		return `padding: ${top}px ${side}px ${bottom}px ${side}px;`;
+	},
+	
+	_get_anim_seconds: function(exiting) {
+		this.animation_time_in = this.settings.getValue("animation-time-in");
+		this.animation_time_out = this.settings.getValue("animation-time-out");
+		
+		const raw = Number(
+			exiting ? this.animation_time_out : this.animation_time_in
+		);
+		let ms = Math.abs(raw);
+		
+		if (!exiting && this.easing_in === "elastic")
+			ms *= 2;
+
+		if (!exiting && this.easing_in === "detachment")
+			ms *= 1.3;
+		
+		if (!exiting && this.easing_in === "smooth")
+			ms *= 0.6;
+		
+		if (exiting && this.easing_out === "bounce")
+			ms *= 1.6;
+
+		if (exiting && this.easing_out === "delayed")
+			ms *= 1.6;
+		
+		return (isFinite(ms) && ms > 0) ? ms / 1000 : 0;
+	},
+	
+	_get_easing: function(exiting) {
+		if (exiting)
+			return EASINGS_OUT[this.easing_out] || EASINGS_OUT["smooth"];
+		
+		return EASINGS_IN[this.easing_in] || EASINGS_IN["smooth"];
+	},
+	
+	_stop_tween: function(id) {
+		const state = this._panel_tweens.get(id);
+		if (!state)
+			return null;
+		
+		Tweener.removeTweens(state);
+		this._panel_tweens.delete(id);
+		return Math.round(state.gap);
+	},
+	
+	_stop_all_tweens: function() {
+		this._panel_tweens.forEach(state => Tweener.removeTweens(state));
+		this._panel_tweens.clear();
+	},
+	
+	_animate_gap: function(panel, from, to, exiting, onDone) {
 		const id = panel.panelId;
+		this._stop_tween(id);
 		
-		const currentStatus =
-			this._panel_status.get(id) === true;
+		const time = this._get_anim_seconds(exiting);
 		
-		const hasOriginalStyle =
-			this._panel_original_style.has(id);
-		
-		if (!transparent && !currentStatus && !hasOriginalStyle)
-			return;
-		
-		if (transparent) {
-			if (!this._panel_original_style.has(id)) {
-				this._panel_original_style.set(
-					id,
-					panel.actor.get_style()
-				);
-			}
-			
-			panel.actor.add_style_class_name(this._classname);
-			
-			let gap = this.gapSize;
-			
-			panel.actor.set_style(
-				`padding: ${gap}px ${gap}px 0px ${gap}px;`
-			);
-			
-			this._panel_status.set(id, true);
+		if (!this.enableAnimation || !this.enablePanelSize || time <= 0 || from === to) {
+			panel.actor.set_style(this._gap_style(to, exiting, to, to));
+			if (onDone)
+				onDone();
 			return;
 		}
+		
+		const splitElastic = !exiting && this.easing_in === "elastic";
+		const splitDetachment = !exiting && this.easing_in === "detachment";
+		
+		const state = {
+			gap: from,
+			gap2: from,
+			gapB: from,
+			splitElastic: splitElastic,
+			exiting: exiting
+		};
+		this._panel_tweens.set(id, state);
+		panel.actor.set_style(this._gap_style(from, exiting, from, from));
+		
+		const apply = () => {
+			const g = Math.max(0, Math.round(state.gap));
+			const g2 = state.splitElastic ?
+				Math.max(0, Math.round(state.gap2)) :
+				g;
+			const gb = splitDetachment ?
+				Math.max(0, Math.round(state.gapB)) :
+				g;
+			panel.actor.set_style(this._gap_style(g, exiting, g2, gb));
+		};
+		
+		if (splitElastic) {
+			Tweener.addTween(state, {
+				gap2: to,
+				time: time,
+				transition: ELASTIC_SPLIT
+			});
+		}
+		
+		if (splitDetachment) {
+			Tweener.addTween(state, {
+				gapB: to,
+				time: time,
+				transition: DETACHMENT_SPLIT
+			});
+		}
+		
+		Tweener.addTween(state, {
+			gap: to,
+			time: time,
+			transition: this._get_easing(exiting),
+			onUpdate: apply,
+			onComplete: () => {
+				this._panel_tweens.delete(id);
+				panel.actor.set_style(this._gap_style(to, exiting, to, to));
+				if (onDone)
+					onDone();
+			}
+		});
+	},
+	
+	_finish_exit: function(panel) {
+		const id = panel.panelId;
 		
 		panel.actor.remove_style_class_name(this._classname);
 		
@@ -304,6 +458,66 @@ MyExtension.prototype = {
 		this._panel_status.set(id, false);
 	},
 	
+	set_floating: function(panel, floating, immediate) {
+		const id = panel.panelId;
+		
+		const currentStatus =
+			this._panel_status.get(id) === true;
+		
+		const hasOriginalStyle =
+			this._panel_original_style.has(id);
+		
+		if (!floating && !currentStatus && !hasOriginalStyle)
+			return;
+		
+		if (floating) {
+			if (currentStatus) {
+				if (!this._panel_tweens.has(id))
+					panel.actor.set_style(this._gap_style(this.gapSize));
+				return;
+			}
+			
+			if (!hasOriginalStyle) {
+				this._panel_original_style.set(
+					id,
+					panel.actor.get_style()
+				);
+			}
+			
+			panel.actor.add_style_class_name(this._classname);
+			this._panel_status.set(id, true);
+			
+			const from = this._stop_tween(id) ?? 0;
+			this._animate_gap(panel, from, this.gapSize, false, null);
+			return;
+		}
+		
+		const running = this._panel_tweens.get(id);
+		
+		if (immediate) {
+			this._stop_tween(id);
+			this._finish_exit(panel);
+			return;
+		}
+		
+		if (running && running.exiting)
+			return;
+		
+		this._panel_status.set(id, false);
+		
+		panel.actor.remove_style_class_name(this._classname);
+		
+		const from = this._stop_tween(id) ?? this.gapSize;
+		
+		this._animate_gap(
+			panel,
+			from,
+			0,
+			true,
+			() => this._finish_exit(panel)
+		);
+	},
+	
 	_update_filter: function() {
 		this._filter.add(Panel.PanelLoc.top);
 		this._filter.remove(Panel.PanelLoc.right);
@@ -316,7 +530,7 @@ MyExtension.prototype = {
 	// --------------------------------------------------
 	on_settings_changed: function() {
 		Main.getPanels().forEach(p => {
-			this.make_transparent(p, false);
+			this.set_floating(p, false, true);
 		});
 		
 		this._classname = this._build_classname();
@@ -370,6 +584,8 @@ MyExtension.prototype = {
 	},
 	
 	on_panel_height_changed: function() {
+		this.panel_height = this.settings.getValue("panel-height");
+		
 		global.log(
 			`floating-top-panel: panel-height = ${this.panel_height}`
 		);
@@ -474,6 +690,8 @@ MyExtension.prototype = {
 	},
 	
 	runPythonScriptopacity: function() {
+		this.opacity_level = this.settings.getValue("opacity-level");
+		
 		let val =
 			this.opacity_level ?? "1);";
 		
@@ -646,8 +864,9 @@ MyExtension.prototype = {
 	// Monitor changes
 	// --------------------------------------------------
 	on_monitors_changed: function() {
+		this._stop_all_tweens();
 		Main.getPanels().forEach(p => {
-			this.make_transparent(p, false);
+			this.set_floating(p, false, true);
 		});
 		
 		this._panel_status.clear();
@@ -671,7 +890,6 @@ MyExtension.prototype = {
 		);
 	}
 };
-
 
 // ======================================================
 //                  System Hooks
@@ -700,11 +918,61 @@ var Callbacks = {
 	},
 };
 
-
 let extension = null;
 
 function init(metadata) {
 	extension = new MyExtension(metadata);
+}
+
+function cubicBezier(x1, y1, x2, y2) {
+	const cx = 3 * x1,
+		bx = 3 * (x2 - x1) - cx,
+		ax = 1 - cx - bx;
+	const cy = 3 * y1,
+		by = 3 * (y2 - y1) - cy,
+		ay = 1 - cy - by;
+	
+	const sampleX = s => ((ax * s + bx) * s + cx) * s;
+	const sampleY = s => ((ay * s + by) * s + cy) * s;
+	
+	const solve = x => {
+		let lo = 0,
+			hi = 1,
+			s = x;
+		for (let i = 0; i < 20; i++) {
+			const v = sampleX(s);
+			if (Math.abs(v - x) < 1e-5)
+				break;
+			if (v < x) lo = s;
+			else hi = s;
+			s = (lo + hi) / 2;
+		}
+		return s;
+	};
+	
+	return function(t, b, c, d) {
+		if (d <= 0)
+			return b + c;
+		const x = Math.min(1, Math.max(0, t / d));
+		return b + c * sampleY(solve(x));
+	};
+}
+
+function easeDetachment(t, b, c, d) {
+	if (d <= 0)
+		return b + c;
+	
+	const DELAY = 0.4;          // delayed start
+	const OSCILLATION = 0.4;    // oscillation period: smaller = more oscillations
+	const DAMPING = 5;          // damping: lower = deeper and longer-lasting vibrations
+	
+	let x = Math.min(1, Math.max(0, t / d));
+	x = (x - DELAY) / (1 - DELAY);
+	
+	if (x <= 0) return b;
+	if (x >= 1) return b + c;
+	
+	return b + c * (Math.pow(2, -DAMPING * x) * Math.sin((x - OSCILLATION / 4) * (2 * Math.PI) / OSCILLATION) + 1);
 }
 
 function enable() {
