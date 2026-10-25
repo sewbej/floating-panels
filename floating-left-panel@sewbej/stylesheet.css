@@ -24,7 +24,7 @@
 .panel-left.panel-three-piece-mint-y-sewbej #panelCenter,
 .panel-left.panel-three-piece-mint-y-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color:rgba(181,181,181,1);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(243,243,244,
@@ -46,7 +46,7 @@
 .panel-left.panel-three-piece-custom-sewbej #panelCenter,
 .panel-left.panel-three-piece-custom-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color:
         rgba(0,0,0,1.0); /*border-color-custom*/
     background-gradient-direction: horizontal;
@@ -69,7 +69,7 @@
 .panel-left.panel-three-piece-mint-y-dark-sewbej #panelCenter,
 .panel-left.panel-three-piece-mint-y-dark-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(22,22,22,1);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(28,28,32,
@@ -91,7 +91,7 @@
 .panel-left.panel-three-piece-semabe-azure-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-azure-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(0,5,23,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(0,13,61,
@@ -113,7 +113,7 @@
 .panel-left.panel-three-piece-semabe-cinnamon-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-cinnamon-sewbej #panelRight  {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(15,5,0,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(64,21,0,
@@ -135,7 +135,7 @@
 .panel-left.panel-three-piece-semabe-crimson-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-crimson-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(13,0,3,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(52,0,14,
@@ -157,7 +157,7 @@
 .panel-left.panel-three-piece-semabe-falcon-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-falcon-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(13,4,7,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(34,13,21,
@@ -179,7 +179,7 @@
 .panel-left.panel-three-piece-semabe-grey-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-grey-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(10,10,10,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(18,18,18,
@@ -201,7 +201,7 @@
 .panel-left.panel-three-piece-semabe-steel-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-steel-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(8,8,10,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(16,16,18,
@@ -223,7 +223,7 @@
 .panel-left.panel-three-piece-semabe-mint-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-mint-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(0,13,6,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(0,31,15,
@@ -245,7 +245,7 @@
 .panel-left.panel-three-piece-semabe-nordic-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-nordic-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(4,7,15,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(9,17,40,
@@ -267,7 +267,7 @@
 .panel-left.panel-three-piece-semabe-violet-sewbej #panelCenter,
 .panel-left.panel-three-piece-semabe-violet-sewbej #panelRight {
     box-shadow: 0px 0px 7px 5px
-        rgba(0,0,0,0.0); /*shadow-color*/
+        rgba(0,0,0,0); /*shadow-color*/
     border-color: rgba(13,0,13,1.0);
     background-gradient-direction: horizontal;
     background-gradient-start: rgba(31,3,31,
