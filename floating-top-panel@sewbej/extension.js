@@ -4,7 +4,6 @@ const Gettext = imports.gettext;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Main = imports.ui.main;
-const MessageTray = imports.ui.messageTray;
 const Panel = imports.ui.panel;
 const Settings = imports.ui.settings;
 const St = imports.gi.St;
@@ -28,6 +27,24 @@ const EASINGS_OUT = {
 	"slide": cubicBezier(1, 0.1, 0.8, 1),
 	"delayed": "easeInOutElastic",
 	"bounce": "easeOutBounce"
+};
+
+const EXIT_PADDING = {
+	"oxygen": 2,
+	"pane": 3,
+	"semabe": 0,
+	"mint-y": 0,
+	"plexi": 0,
+	"tempered": 0
+};
+
+const EXIT_PADDING_SIDE = {
+	"oxygen": 2,
+	"pane": 4,
+	"semabe": 0,
+	"mint-y": 0,
+	"plexi": 0,
+	"tempered": 0
 };
 
 const ELASTIC_SPLIT = "easeOutCubic";
@@ -68,126 +85,34 @@ MyExtension.prototype = {
 		this.policy = new Policies.MaximizedPolicy(this);
 		this.settings = new Settings.ExtensionSettings(this, meta.uuid);
 		
-		this.settings.bind(
-			"panel-style",
-			"panel_style",
-			this.on_settings_changed.bind(this)
-		);
-		
-		this.settings.bind(
-			"background-gradient-start",
-			"background_gradient_start",
-			this.on_settings_changed_color.bind(this)
-		);
-		
-		this.settings.bind(
-			"background-gradient-end",
-			"background_gradient_end",
-			this.on_settings_changed_color.bind(this)
-		);
-		
-		this.settings.bind(
-			"border-color",
-			"border_color",
-			this.on_settings_changed_color.bind(this)
-		);
-		
-		this.settings.bind(
-			"panel-theme",
-			"panel_theme",
-			this.on_settings_changed.bind(this)
-		);
-		
-		this.settings.bind(
-			"panel-theme-predefined",
-			"panel_theme_predefined",
-			this.on_settings_changed.bind(this)
-		);
-		
-		this.settings.bind(
-			"border-radius",
-			"border_radius",
-			this.on_settings_changed_radius.bind(this)
-		);
-		
-		this.settings.bind(
-			"applet-custom",
-			"applet_custom",
-			this.on_settings_changed_custom_applet.bind(this)
-		);
-		
-		this.settings.bind(
-			"border-radius-applet",
-			"border_radius_applet",
-			this.on_settings_changed_radius_applet.bind(this)
-		);
-		
-		this.settings.bind(
-			"padding-applet",
-			"padding_applet",
-			this.on_settings_changed_padding_applet.bind(this)
-		);
-		
-		this.settings.bind(
-			"margin-applet",
-			"margin_applet",
-			this.on_settings_changed_margin_applet.bind(this)
-		);
-		
-		this.settings.bind(
-			"vertical-margin-applet",
-			"vertical_margin_applet",
-			this.on_settings_changed_vertical_margin_applet.bind(this)
-		);
-		
-		this.settings.bind(
-			"border-width",
-			"border_width",
-			this.on_settings_changed_border_width.bind(this)
-		);
-		
-		this.settings.bind(
-			"panel-shadow",
-			"panel_shadow",
-			this.on_settings_changed_shadow.bind(this)
-		);
-		
-		this.settings.bind(
-			"gap-size",
-			"gapSize",
-			this.on_settings_changed.bind(this)
-		);
-		
-		this.settings.bind(
-			"window-maximized",
-			"enablePanelSize",
-			this.on_window_maximized_changed.bind(this)
-		);
-		
-		this.settings.bind(
-			"animation-enable",
-			"enableAnimation",
-			null
-		);
-		
-		this.settings.bind(
-			"easing-in",
-			"easing_in",
-			null
-		);
-		
-		this.settings.bind(
-			"easing-out",
-			"easing_out",
-			null
-		);
+		this.settings.bind("panel-style", "panel_style", this.on_settings_changed.bind(this));
+		this.settings.bind("background-gradient-start", "background_gradient_start", this.on_settings_changed_color.bind(this));
+		this.settings.bind("background-gradient-end", "background_gradient_end", this.on_settings_changed_color.bind(this));
+		this.settings.bind("border-color", "border_color", this.on_settings_changed_color.bind(this));
+		this.settings.bind("panel-theme", "panel_theme", this.on_settings_changed.bind(this));
+		this.settings.bind("panel-theme-predefined-mint-y", "panel_theme_predefined_minty", this.on_settings_changed.bind(this));
+		this.settings.bind("panel-theme-predefined-semabe", "panel_theme_predefined_semabe", this.on_settings_changed.bind(this));
+		this.settings.bind("panel-theme-predefined-oxygen", "panel_theme_predefined_oxygen", this.on_settings_changed_predefined_oxygen.bind(this));
+		this.settings.bind("panel-theme-predefined-pane", "panel_theme_predefined_pane", this.on_settings_changed_predefined_pane.bind(this));
+		this.settings.bind("panel-theme-predefined-plexi", "panel_theme_predefined_plexi", this.on_settings_changed_predefined_plexi.bind(this));
+		this.settings.bind("panel-theme-predefined-tempered", "panel_theme_predefined_tempered", this.on_settings_changed_predefined_tempered.bind(this));
+		this.settings.bind("border-radius", "border_radius", this.on_settings_changed_radius.bind(this));
+		this.settings.bind("applet-custom", "applet_custom", this.on_settings_changed_custom_applet.bind(this));
+		this.settings.bind("border-radius-applet", "border_radius_applet", this.on_settings_changed_radius_applet.bind(this));
+		this.settings.bind("padding-applet", "padding_applet", this.on_settings_changed_padding_applet.bind(this));
+		this.settings.bind("margin-applet", "margin_applet", this.on_settings_changed_margin_applet.bind(this));
+		this.settings.bind("vertical-margin-applet", "vertical_margin_applet", this.on_settings_changed_vertical_margin_applet.bind(this));
+		this.settings.bind("border-width", "border_width", this.on_settings_changed_border_width.bind(this));
+		this.settings.bind("panel-shadow", "panel_shadow", this.on_settings_changed_shadow.bind(this));
+		this.settings.bind("gap-size", "gapSize", this.on_settings_changed.bind(this));
+		this.settings.bind("window-maximized", "enablePanelSize", this.on_window_maximized_changed.bind(this));
+		this.settings.bind("animation-enable", "enableAnimation", null);
+		this.settings.bind("easing-in", "easing_in", null);
+		this.settings.bind("easing-out", "easing_out", null);
 		
 		this.panel_height = this.settings.getValue("panel-height");
-		
 		this.opacity_level = this.settings.getValue("opacity-level");
-		
 		this.animation_time_in = this.settings.getValue("animation-time-in");
-		
 		this.animation_time_out = this.settings.getValue("animation-time-out");
 		
 		this._classname = this._build_classname();
@@ -203,12 +128,40 @@ MyExtension.prototype = {
 	_build_classname: function() {
 		let isCustomTheme =
 			this.panel_theme &&
-			this.panel_theme.includes("-custom");
+			this.panel_theme.includes("custom");
+		
+		let isMintTheme =
+			this.panel_theme &&
+			this.panel_theme.includes("mint-y");
+		
+		let isSemabeTheme =
+			this.panel_theme &&
+			this.panel_theme.includes("semabe");
+		
+		let isOxygenTheme =
+			this.panel_theme &&
+			this.panel_theme.includes("oxygen");
+		
+		let isPaneTheme =
+			this.panel_theme &&
+			this.panel_theme.includes("pane");
+		
+		let isPlexiTheme =
+			this.panel_theme &&
+			this.panel_theme.includes("plexi");
+		
+		let isTemperedTheme =
+			this.panel_theme &&
+			this.panel_theme.includes("tempered");
 		
 		if (isCustomTheme) {
 			return this.panel_style + this.panel_theme + "-sewbej";
-		} else {
-			return this.panel_style + this.panel_theme_predefined + "-sewbej";
+		} else if (isMintTheme) {
+			return this.panel_style + "-" + this.panel_theme + "-" + this.panel_theme_predefined_minty + "-sewbej";
+		} else if (isSemabeTheme) {
+			return this.panel_style + "-" + this.panel_theme + "-" + this.panel_theme_predefined_semabe + "-sewbej";
+		} else if (isOxygenTheme || isPaneTheme || isPlexiTheme || isTemperedTheme) {
+			return this.panel_style + "-" + this.panel_theme + "-predefined-sewbej";
 		}
 	},
 	
@@ -316,9 +269,20 @@ MyExtension.prototype = {
 		
 		const side = (gap2 === undefined) ? gap : gap2;
 		const detachmentGap = (gapB === undefined) ? gap : gapB;
-		const top = exiting ? 0 : gap;
-		const bottom = exiting ? 0 : Math.max(0, full - detachmentGap);
-		return `padding: ${top}px ${side}px ${bottom}px ${side}px;`;
+		const exitPad = EXIT_PADDING[this.panel_theme] ?? 0;
+		const exitPadSide = EXIT_PADDING_SIDE[this.panel_theme] ?? 0;
+		const top = exiting ? exitPad : gap;
+		const bottom = exiting ? exitPad : Math.max(0, full - detachmentGap);
+		const paddingmargin = exiting ? `
+        padding-top:${top}px;
+        padding-left:${exitPadSide}px;
+        padding-right:${exitPadSide}px;
+        padding-bottom:${bottom}px;
+        margin-left:${side}px;
+        margin-right:${side}px;
+        ` : `
+        padding:${top}px${side}px${bottom}px${side}px;`;
+		return paddingmargin
 	},
 	
 	_get_anim_seconds: function(exiting) {
@@ -332,7 +296,7 @@ MyExtension.prototype = {
 		
 		if (!exiting && this.easing_in === "elastic")
 			ms *= 2;
-
+		
 		if (!exiting && this.easing_in === "detachment")
 			ms *= 1.3;
 		
@@ -341,7 +305,7 @@ MyExtension.prototype = {
 		
 		if (exiting && this.easing_out === "bounce")
 			ms *= 1.6;
-
+		
 		if (exiting && this.easing_out === "delayed")
 			ms *= 1.6;
 		
@@ -441,6 +405,7 @@ MyExtension.prototype = {
 		const id = panel.panelId;
 		
 		panel.actor.remove_style_class_name(this._classname);
+		panel.actor.remove_style_class_name("floating-sewbej");
 		
 		if (this._panel_original_style.has(id)) {
 			const originalStyle =
@@ -485,6 +450,7 @@ MyExtension.prototype = {
 			}
 			
 			panel.actor.add_style_class_name(this._classname);
+			panel.actor.add_style_class_name("floating-sewbej");
 			this._panel_status.set(id, true);
 			
 			const from = this._stop_tween(id) ?? 0;
@@ -506,6 +472,7 @@ MyExtension.prototype = {
 		this._panel_status.set(id, false);
 		
 		panel.actor.remove_style_class_name(this._classname);
+		panel.actor.remove_style_class_name("floating-sewbej");
 		
 		const from = this._stop_tween(id) ?? this.gapSize;
 		
@@ -541,6 +508,22 @@ MyExtension.prototype = {
 	
 	on_settings_changed_color: function() {
 		this.runPythonScriptColor();
+	},
+	
+	on_settings_changed_predefined_oxygen: function() {
+		this.runPythonScriptPredefinedOxygen();
+	},
+	
+	on_settings_changed_predefined_pane: function() {
+		this.runPythonScriptPredefinedPane();
+	},
+	
+	on_settings_changed_predefined_plexi: function() {
+		this.runPythonScriptPredefinedPlexi();
+	},
+	
+	on_settings_changed_predefined_tempered: function() {
+		this.runPythonScriptPredefinedTempered();
 	},
 	
 	on_settings_changed_radius: function() {
@@ -711,9 +694,45 @@ MyExtension.prototype = {
 		);
 	},
 	
+	runPythonScriptPredefinedOxygen: function() {
+		let val = this.panel_theme_predefined_oxygen ?? "steel";
+		
+		this._runPythonScript(
+			"run_apply_oxygen_images.py",
+			[String(val)]
+		);
+	},
+	
+	runPythonScriptPredefinedPane: function() {
+		let val = this.panel_theme_predefined_pane ?? "steel";
+		
+		this._runPythonScript(
+			"run_apply_pane_images.py",
+			[String(val)]
+		);
+	},
+	
+	runPythonScriptPredefinedPlexi: function() {
+		let val = this.panel_theme_predefined_plexi ?? "steel";
+		
+		this._runPythonScript(
+			"run_apply_plexi_colors.py",
+			[String(val)]
+		);
+	},
+	
+	runPythonScriptPredefinedTempered: function() {
+		let val = this.panel_theme_predefined_tempered ?? "steel";
+		
+		this._runPythonScript(
+			"run_apply_tempered_colors.py",
+			[String(val)]
+		);
+	},
+	
 	runPythonScriptRadius: function() {
 		let val =
-			this.border_radius ?? "8px";
+			this.border_radius ?? "12px";
 		
 		if (
 			typeof val === "number" ||
@@ -842,7 +861,7 @@ MyExtension.prototype = {
 	
 	runPythonScriptBorderWidth: function() {
 		let val =
-			this.border_width ?? "8px";
+			this.border_width ?? "1px";
 		
 		if (
 			typeof val === "number" ||
@@ -912,7 +931,7 @@ var Callbacks = {
 	
 	btn_donate_pressed: function() {
 		Gio.app_info_launch_default_for_uri(
-			"https://ko-fi.com/sewbej", null,
+			"https://ko-fi.com/sewbej",
 			null
 		);
 	},
@@ -962,9 +981,9 @@ function easeDetachment(t, b, c, d) {
 	if (d <= 0)
 		return b + c;
 	
-	const DELAY = 0.4;          // delayed start
-	const OSCILLATION = 0.4;    // oscillation period: smaller = more oscillations
-	const DAMPING = 5;          // damping: lower = deeper and longer-lasting vibrations
+	const DELAY = 0.4; // delayed start
+	const OSCILLATION = 0.4; // oscillation period: smaller = more oscillations
+	const DAMPING = 5; // damping: lower = deeper and longer-lasting vibrations
 	
 	let x = Math.min(1, Math.max(0, t / d));
 	x = (x - DELAY) / (1 - DELAY);
