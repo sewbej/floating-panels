@@ -11,6 +11,9 @@
       "title": "Appearance",
       "sections": [
         "section-panel-appearance",
+"section-panel-appearance-custom",
+"section-panel-appearance-mint-y",
+"section-panel-appearance-semabe",
         "section-applets-appearance"
       ]
     },
@@ -34,16 +37,50 @@
       "title": "Panel",
       "keys": [
         "panel-theme",
+ "panel-theme-predefined-mint-y",
+ "panel-theme-predefined-semabe",
+ "panel-theme-predefined-oxygen",
+ "panel-theme-predefined-pane",
+ "panel-theme-predefined-plexi",
+ "panel-theme-predefined-tempered",
+        "panel-style",
+        "gap-size"
+      ]
+    },
+    "section-panel-appearance-custom": {
+      "type": "section",
+      "title": "Panel",
+    "dependency": "panel-theme=-custom",
+      "keys": [
         "background-gradient-start",
         "background-gradient-end",
         "border-color",
-        "panel-theme-predefined",
-        "opacity-level",
         "panel-style",
         "border-radius",
         "border-width",
-        "panel-shadow",
-        "gap-size"
+        "panel-shadow"
+      ]
+    },
+    "section-panel-appearance-mint-y": {
+      "type": "section",
+      "title": "Additional settings for Mint-Y",
+    "dependency": "panel-theme=mint-y",
+      "keys": [
+        "opacity-level",
+        "border-radius",
+        "border-width",
+        "panel-shadow"
+      ]
+    },
+    "section-panel-appearance-semabe": {
+      "type": "section",
+      "title": "Additional settings for Semabe",
+    "dependency": "panel-theme=semabe",
+      "keys": [
+        "opacity-level",
+        "border-radius",
+        "border-width",
+        "panel-shadow"
       ]
     },
     "section-applets-appearance": {
@@ -92,47 +129,125 @@
   "panel-theme": {
     "type": "combobox",
     "default": "-custom",
-    "description": "Panel color scheme",
+    "description": "Panel theme",
     "options": {
       "Custom": "-custom",
-      "Predefined": "predefined"
+      "Mint-Y": "mint-y",
+      "Semabe": "semabe",
+      "Glass pane": "pane",
+      "Plexiglass": "plexi",
+      "Tempered glass": "tempered",
+      "Oxygen": "oxygen"
     }
   },
-  "panel-theme-predefined": {
+  "panel-theme-predefined-mint-y": {
     "type": "combobox",
-    "default": "-semabe-steel",
-    "description": "Predefined color scheme",
-    "dependency": "panel-theme=predefined",
+    "default": "dark",
+    "description": "Color scheme",
+    "dependency": "panel-theme=mint-y",
     "options": {
-      "Mint-Y": "-mint-y",
-      "Mint-Y-Dark": "-mint-y-dark",
-      "Semabe Azure": "-semabe-azure",
-      "Semabe Cinnamon": "-semabe-cinnamon",
-      "Semabe Crimson": "-semabe-crimson",
-      "Semabe Falcon": "-semabe-falcon",
-      "Semabe Grey": "-semabe-grey",
-      "Semabe Mint": "-semabe-mint",
-      "Semabe Nordic": "-semabe-nordic",
-      "Semabe Steel": "-semabe-steel",
-      "Semabe Violet": "-semabe-violet"
+      "Light": "light",
+      "Dark": "dark"
+    }
+  },
+  "panel-theme-predefined-semabe": {
+    "type": "combobox",
+    "default": "steel",
+    "description": "Color scheme",
+    "dependency": "panel-theme=semabe",
+    "options": {
+      "Azure": "azure",
+      "Cinnamon": "cinnamon",
+      "Crimson": "crimson",
+      "Falcon": "falcon",
+      "Grey": "grey",
+      "Mint": "mint",
+      "Nordic": "nordic",
+      "Steel": "steel",
+      "Violet": "violet"
+    }
+  },
+  "panel-theme-predefined-oxygen": {
+    "type": "combobox",
+    "default": "steel",
+    "description": "Color scheme",
+    "dependency": "panel-theme=oxygen",
+    "options": {
+      "Azure": "azure",
+      "Cinnamon": "cinnamon",
+      "Crimson": "crimson",
+      "Falcon": "falcon",
+      "Grey": "grey",
+      "Mint": "mint",
+      "Nordic": "nordic",
+      "Steel": "steel",
+      "Violet": "violet"
+    }
+  },
+  "panel-theme-predefined-pane": {
+    "type": "combobox",
+    "default": "steel",
+    "description": "Color scheme",
+    "dependency": "panel-theme=pane",
+    "options": {
+      "Azure": "azure",
+      "Cinnamon": "cinnamon",
+      "Crimson": "crimson",
+      "Falcon": "falcon",
+      "Grey": "grey",
+      "Mint": "mint",
+      "Nordic": "nordic",
+      "Steel": "steel",
+      "Violet": "violet"
+    }
+  },
+  "panel-theme-predefined-plexi": {
+    "type": "combobox",
+    "default": "steel",
+    "description": "Color scheme",
+    "dependency": "panel-theme=plexi",
+    "options": {
+      "Azure": "azure",
+      "Cinnamon": "cinnamon",
+      "Crimson": "crimson",
+      "Falcon": "falcon",
+      "Grey": "grey",
+      "Mint": "mint",
+      "Nordic": "nordic",
+      "Steel": "steel",
+      "Violet": "violet"
+    }
+  },
+  "panel-theme-predefined-tempered": {
+    "type": "combobox",
+    "default": "steel",
+    "description": "Color scheme",
+    "dependency": "panel-theme=tempered",
+    "options": {
+      "Azure": "azure",
+      "Cinnamon": "cinnamon",
+      "Crimson": "crimson",
+      "Falcon": "falcon",
+      "Grey": "grey",
+      "Mint": "mint",
+      "Nordic": "nordic",
+      "Steel": "steel",
+      "Violet": "violet"
     }
   },
   "background-gradient-start": {
     "type": "colorchooser",
     "default": "rgba(255,255,255,1.0)",
-    "dependency": "panel-theme=-custom",
     "description": "Gradient start color"
   },
   "background-gradient-end": {
     "type": "colorchooser",
     "default": "rgba(154,153,150,1.0)",
-    "dependency": "panel-theme=-custom",
     "description": "Gradient end color"
   },
   "border-color": {
     "type": "colorchooser",
     "default": "rgba(0,0,0,1.0)",
-    "dependency": "panel-theme=-custom",
     "description": "Border color"
   },
   "opacity-level": {
@@ -142,7 +257,6 @@
     "description": "  Opacity",
     "left-label": "transparent",
     "right-label": "   opaque",
-    "dependency": "panel-theme=predefined",
     "min": 0,
     "max": 1,
     "step": 0.1,
@@ -318,7 +432,7 @@
   },
   "about-label": {
     "type": "label",
-    "description": "Floating right panel\n\nVersion 3.2"
+    "description": "Floating right panel\n\nVersion 3.3"
   },
   "website_btn": {
     "type": "button",
