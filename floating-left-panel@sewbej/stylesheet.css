@@ -580,8 +580,267 @@
     margin: 0;
 }
 
-.panel-normal-mint-y-sewbej,
-#panel.panel-normal-mint-y-sewbej,
+.panel-left.panel-dock-plexi-predefined-sewbej #panelLeft,
+.panel-left.panel-dock-plexi-predefined-sewbej #panelCenter,
+.panel-left.panel-dock-plexi-predefined-sewbej #panelRight,
+.panel-left.panel-two-piece-plexi-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-plexi-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-plexi-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-plexi-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-plexi-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-plexi-predefined-sewbej #panelRight,
+.panel-left.panel-normal-plexi-predefined-sewbej #panelLeft,
+.panel-left.panel-normal-plexi-predefined-sewbej #panelCenter,
+.panel-left.panel-normal-plexi-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: transparent !important;
+  background-gradient-end: transparent !important;
+  box-shadow: none;
+  border-bottom: 0;
+}
+.panel-left.panel-dock-plexi-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-plexi-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-plexi-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-plexi-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-plexi-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-plexi-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(229,229,254,0.05) !important; background-gradient-end: rgba(229,229,254,0.05) !important; box-shadow: 2px 2px 1.2px 0 rgba(229,229,254,0.3) inset; border-color: rgba(8,8,10,0.4);/*plexi-color-all*/
+  border-radius: 10px;
+  border-top: 1px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 2px;
+}
+.panel-left.panel-normal-plexi-predefined-sewbej #panelLeft {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(229,229,254,0.05) !important; background-gradient-end: rgba(229,229,254,0.05) !important; box-shadow: 2px 2px 1.2px 0 rgba(229,229,254,0.3) inset; border-color: rgba(8,8,10,0.4);/*plexi-color-all*/
+  border-radius: 10px 10px 0 0;
+  border-top: 1px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 0px;
+}
+.panel-left.panel-normal-plexi-predefined-sewbej #panelCenter {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(229,229,254,0.05) !important; background-gradient-end: rgba(229,229,254,0.05) !important; box-shadow: 2px 0px 1.2px 0 rgba(229,229,254,0.3) inset; border-color: rgba(8,8,10,0.4);/*plexi-color-shadowshift*/
+  border-radius: 0;
+  border-top: 0px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 0px;
+}
+.panel-left.panel-normal-plexi-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(229,229,254,0.05) !important; background-gradient-end: rgba(229,229,254,0.05) !important; box-shadow: 2px 0px 1.2px 0 rgba(229,229,254,0.3) inset; border-color: rgba(8,8,10,0.4);/*plexi-color-shadowshift*/
+  border-radius: 0 0 10px 10px;
+  border-top: 0px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 2px;
+}
+
+.panel-left.panel-dock-tempered-predefined-sewbej #panelLeft,
+.panel-left.panel-dock-tempered-predefined-sewbej #panelCenter,
+.panel-left.panel-dock-tempered-predefined-sewbej #panelRight,
+.panel-left.panel-two-piece-tempered-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-tempered-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-tempered-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-tempered-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-tempered-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-tempered-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: transparent !important;
+  background-gradient-end: transparent !important;
+  box-shadow: none;
+  border-bottom: 0;
+}
+.panel-left.panel-dock-tempered-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-tempered-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-tempered-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-tempered-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-tempered-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-tempered-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(104,104,115,0.2) !important; background-gradient-end: rgba(16,16,18,0.4) !important; box-shadow: 2px 2px 1.2px 0 rgba(229,229,254,0.4) inset; border-color: rgba(8,8,10,0.8);/*tempered-color-all*/
+  border-radius: 10px;
+  border-top: 0px;
+  border-left: 0px;
+  border-right: 2px;
+  border-bottom: 2px;
+}
+.panel-left.panel-normal-tempered-predefined-sewbej #panelLeft {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(104,104,115,0.2) !important; background-gradient-end: rgba(16,16,18,0.4) !important; box-shadow: 2px 2px 1.2px 0 rgba(229,229,254,0.4) inset; border-color: rgba(8,8,10,0.8);/*tempered-color-all*/
+  border-radius: 10px 10px 0 0;
+  border-top: 1px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 0px;
+}
+.panel-left.panel-normal-tempered-predefined-sewbej #panelCenter {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(104,104,115,0.2) !important; background-gradient-end: rgba(16,16,18,0.4) !important; box-shadow: 2px 0px 1.2px 0 rgba(229,229,254,0.4) inset; border-color: rgba(8,8,10,0.8);/*tempered-color-shadowshift*/
+  border-radius: 0;
+  border-top: 0px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 0px;
+}
+.panel-left.panel-normal-tempered-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(104,104,115,0.2) !important; background-gradient-end: rgba(16,16,18,0.4) !important; box-shadow: 2px 0px 1.2px 0 rgba(229,229,254,0.4) inset; border-color: rgba(8,8,10,0.8);/*tempered-color-shadowshift*/
+  border-radius: 0 0 10px 10px;
+  border-top: 0px;
+  border-left: 1px;
+  border-right: 2px;
+  border-bottom: 2px;
+}
+
+.panel-left.panel-dock-pane-predefined-sewbej #panelLeft,
+.panel-left.panel-dock-pane-predefined-sewbej #panelCenter,
+.panel-left.panel-dock-pane-predefined-sewbej #panelRight,
+.panel-left.panel-two-piece-pane-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-pane-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-pane-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-pane-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-pane-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-pane-predefined-sewbej #panelRight,
+.panel-left.panel-normal-pane-predefined-sewbej #panelLeft,
+.panel-left.panel-normal-pane-predefined-sewbej #panelCenter,
+.panel-left.panel-normal-pane-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: transparent !important;
+  background-gradient-end: transparent !important;
+  box-shadow: none;
+  padding: 0px;
+  border-bottom: 1px;
+}
+.panel-left.panel-dock-pane-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-pane-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-pane-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-pane-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-pane-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-pane-predefined-sewbej #panelRight {
+  border-radius: 12px;
+  border-image:
+    url("backgrounds/pane/steel/all.webp") 9 9 9 9;/*pane-image-all*/
+}
+.panel-left.panel-normal-pane-predefined-sewbej #panelLeft {
+  border-radius: 12px 0 0 12px;
+  border-image:
+    url("backgrounds/pane/steel/left.webp") 9 9 9 9;/*pane-image-left*/
+}
+.panel-left.panel-normal-pane-predefined-sewbej #panelCenter {
+  border-radius: 0;
+  border-image:
+    url("backgrounds/pane/steel/center.webp") 9 9 9 9;/*pane-image-center*/
+}
+.panel-left.panel-normal-pane-predefined-sewbej #panelRight {
+  border-radius: 0 12px 12px 0;
+  border-image:
+    url("backgrounds/pane/steel/right.webp") 9 9 9 9;/*pane-image-right*/
+}
+
+.panel-left.panel-dock-oxygen-predefined-sewbej #panelLeft,
+.panel-left.panel-dock-oxygen-predefined-sewbej #panelCenter,
+.panel-left.panel-dock-oxygen-predefined-sewbej #panelRight,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej #panelRight,
+.panel-left.panel-normal-oxygen-predefined-sewbej #panelLeft,
+.panel-left.panel-normal-oxygen-predefined-sewbej #panelCenter,
+.panel-left.panel-normal-oxygen-predefined-sewbej #panelRight {
+  background-gradient-direction: horizontal;
+  background-gradient-start: transparent !important;
+  background-gradient-end: transparent !important;
+  box-shadow: none;
+  padding: 0px;
+  border-bottom: 1px;
+}
+.panel-left.panel-dock-oxygen-predefined-sewbej #panelCenter,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej #panelLeft,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej #panelRight,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej #panelLeft,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej #panelCenter,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej #panelRight {
+  border-radius: 12px;
+  border-image:
+    url("backgrounds/oxygen/steel/all.webp") 9 9 9 9;/*oxygen-image-all*/
+}
+.panel-left.panel-normal-oxygen-predefined-sewbej #panelLeft {
+  border-radius: 12px 0 0 12px;
+  border-image:
+    url("backgrounds/oxygen/steel/left.webp") 9 9 9 9;/*oxygen-image-left*/
+}
+.panel-left.panel-normal-oxygen-predefined-sewbej #panelCenter {
+  border-radius: 0;
+  border-image:
+    url("backgrounds/oxygen/steel/center.webp") 9 9 9 9;/*oxygen-image-center*/
+}
+.panel-left.panel-normal-oxygen-predefined-sewbej #panelRight {
+  border-radius: 0 12px 12px 0;
+  border-image:
+    url("backgrounds/oxygen/steel/right.webp") 9 9 9 9;/*oxygen-image-right*/
+}
+
+
+#panel.floating-sewbej.semabe-blur-popup-plexi-azure,
+#panel.floating-sewbej.semabe-blur-popup-plexi-cinnamon,
+#panel.floating-sewbej.semabe-blur-popup-plexi-crimson,
+#panel.floating-sewbej.semabe-blur-popup-plexi-falcon,
+#panel.floating-sewbej.semabe-blur-popup-plexi-grey,
+#panel.floating-sewbej.semabe-blur-popup-plexi-mint,
+#panel.floating-sewbej.semabe-blur-popup-plexi-nordic,
+#panel.floating-sewbej.semabe-blur-popup-plexi-steel,
+#panel.floating-sewbej.semabe-blur-popup-plexi-violet,
+#panel.floating-sewbej.semabe-blur-popup-tempered-azure,
+#panel.floating-sewbej.semabe-blur-popup-tempered-cinnamon,
+#panel.floating-sewbej.semabe-blur-popup-tempered-crimson,
+#panel.floating-sewbej.semabe-blur-popup-tempered-falcon,
+#panel.floating-sewbej.semabe-blur-popup-tempered-grey,
+#panel.floating-sewbej.semabe-blur-popup-tempered-mint,
+#panel.floating-sewbej.semabe-blur-popup-tempered-nordic,
+#panel.floating-sewbej.semabe-blur-popup-tempered-steel,
+#panel.floating-sewbej.semabe-blur-popup-tempered-violet,
+#panel.floating-sewbej.semabe-blur-popup-pane-azure,
+#panel.floating-sewbej.semabe-blur-popup-pane-cinnamon,
+#panel.floating-sewbej.semabe-blur-popup-pane-crimson,
+#panel.floating-sewbej.semabe-blur-popup-pane-falcon,
+#panel.floating-sewbej.semabe-blur-popup-pane-grey,
+#panel.floating-sewbej.semabe-blur-popup-pane-mint,
+#panel.floating-sewbej.semabe-blur-popup-pane-nordic,
+#panel.floating-sewbej.semabe-blur-popup-pane-steel,
+#panel.floating-sewbej.semabe-blur-popup-pane-violet,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-azure,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-cinnamon,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-crimson,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-falcon,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-grey,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-mint,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-nordic,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-steel,
+#panel.floating-sewbej.semabe-blur-popup-oxygen-violet,
+#panel.floating-sewbej.semabe-blur-popup-win7-azure,
+#panel.floating-sewbej.semabe-blur-popup-win7-cinnamon,
+#panel.floating-sewbej.semabe-blur-popup-win7-crimson,
+#panel.floating-sewbej.semabe-blur-popup-win7-falcon,
+#panel.floating-sewbej.semabe-blur-popup-win7-grey,
+#panel.floating-sewbej.semabe-blur-popup-win7-mint,
+#panel.floating-sewbej.semabe-blur-popup-win7-nordic,
+#panel.floating-sewbej.semabe-blur-popup-win7-steel,
+#panel.floating-sewbej.semabe-blur-popup-win7-violet {
+  border-image: url("transparent.png");
+  background-gradient-direction: vertical;
+  background-gradient-start: transparent !important;
+  background-gradient-end: transparent !important;
+  box-shadow: none;
+}
+.panel-normal-mint-y-light-sewbej,
+#panel.panel-normal-mint-y-light-sewbej,
 .panel-normal-mint-y-dark-sewbej,
 #panel.panel-normal-mint-y-dark-sewbej,
 .panel-normal-custom-sewbej,
@@ -604,8 +863,8 @@
 #panel.panel-normal-semabe-nordic-sewbej,
 .panel-normal-semabe-violet-sewbej,
 #panel.panel-normal-semabe-violet-sewbej,
-.panel-two-piece-mint-y-sewbej,
-#panel.panel-two-piece-mint-y-sewbej,
+.panel-two-piece-mint-y-light-sewbej,
+#panel.panel-two-piece-mint-y-light-sewbej,
 .panel-two-piece-mint-y-dark-sewbej,
 #panel.panel-two-piece-mint-y-dark-sewbej,
 .panel-two-piece-custom-sewbej,
@@ -628,8 +887,8 @@
 #panel.panel-two-piece-semabe-nordic-sewbej,
 .panel-two-piece-semabe-violet-sewbej,
 #panel.panel-two-piece-semabe-violet-sewbej,
-.panel-three-piece-mint-y-sewbej,
-#panel.panel-three-piece-mint-y-sewbej,
+.panel-three-piece-mint-y-light-sewbej,
+#panel.panel-three-piece-mint-y-light-sewbej,
 .panel-three-piece-mint-y-dark-sewbej,
 #panel.panel-three-piece-mint-y-dark-sewbej,
 .panel-three-piece-custom-sewbej,
@@ -652,8 +911,8 @@
 #panel.panel-three-piece-semabe-nordic-sewbej,
 .panel-three-piece-semabe-violet-sewbej,
 #panel.panel-three-piece-semabe-violet-sewbej,
-.panel-dock-mint-y-sewbej,
-#panel.panel-dock-mint-y-sewbej,
+.panel-dock-mint-y-light-sewbej,
+#panel.panel-dock-mint-y-light-sewbej,
 .panel-dock-mint-y-dark-sewbej,
 #panel.panel-dock-mint-y-dark-sewbej,
 .panel-dock-custom-sewbej,
@@ -675,18 +934,51 @@
 .panel-dock-semabe-nordic-sewbej,
 #panel.panel-dock-semabe-nordic-sewbej,
 .panel-dock-semabe-violet-sewbej,
-#panel.panel-dock-semabe-violet-sewbej {
+#panel.panel-dock-semabe-violet-sewbej,
+.panel-normal-plexi-predefined-sewbej,
+#panel.panel-normal-plexi-predefined-sewbej,
+.panel-two-piece-plexi-predefined-sewbej,
+#panel.panel-two-piece-plexi-predefined-sewbej,
+.panel-three-piece-plexi-predefined-sewbej,
+#panel.panel-three-piece-plexi-predefined-sewbej,
+.panel-dock-plexi-predefined-sewbej,
+#panel.panel-dock-plexi-predefined-sewbej,
+.panel-normal-pane-predefined-sewbej,
+#panel.panel-normal-pane-predefined-sewbej,
+.panel-two-piece-pane-predefined-sewbej,
+#panel.panel-two-piece-pane-predefined-sewbej,
+.panel-three-piece-pane-predefined-sewbej,
+#panel.panel-three-piece-pane-predefined-sewbej,
+.panel-dock-pane-predefined-sewbej,
+#panel.panel-dock-pane-predefined-sewbej,
+.panel-normal-tempered-predefined-sewbej,
+#panel.panel-normal-tempered-predefined-sewbej,
+.panel-two-piece-tempered-predefined-sewbej,
+#panel.panel-two-piece-tempered-predefined-sewbej,
+.panel-three-piece-tempered-predefined-sewbej,
+#panel.panel-three-piece-tempered-predefined-sewbej,
+.panel-dock-tempered-predefined-sewbej,
+#panel.panel-dock-tempered-predefined-sewbej,
+.panel-normal-oxygen-predefined-sewbej,
+#panel.panel-normal-oxygen-predefined-sewbej,
+.panel-two-piece-oxygen-predefined-sewbej,
+#panel.panel-two-piece-oxygen-predefined-sewbej,
+.panel-three-piece-oxygen-predefined-sewbej,
+#panel.panel-three-piece-oxygen-predefined-sewbej,
+.panel-dock-oxygen-predefined-sewbej,
+#panel.panel-dock-oxygen-predefined-sewbej {
     box-shadow: none;
-    background-gradient-direction: horizontal;
+    background-gradient-direction: vertical;
     background-gradient-start: transparent;
     background-gradient-end: transparent;
     background: transparent;
+    border-image: none;
     border: 0 transparent;
     font-size: 1em;
     padding: 0
 }
 
-.panel-left.panel-three-piece-mint-y-sewbej .workspace-graph .workspace,
+.panel-left.panel-three-piece-mint-y-light-sewbej .workspace-graph .workspace,
 .panel-left.panel-three-piece-custom-sewbej .workspace-graph .workspace,
 .panel-left.panel-three-piece-mint-y-dark-sewbej .workspace-graph .workspace,
 .panel-left.panel-three-piece-semabe-azure-sewbej .workspace-graph .workspace,
@@ -698,7 +990,7 @@
 .panel-left.panel-three-piece-semabe-mint-sewbej .workspace-graph .workspace,
 .panel-left.panel-three-piece-semabe-nordic-sewbej .workspace-graph .workspace,
 .panel-left.panel-three-piece-semabe-violet-sewbej .workspace-graph .workspace,
-.panel-left.panel-two-piece-mint-y-sewbej .workspace-graph .workspace,
+.panel-left.panel-two-piece-mint-y-light-sewbej .workspace-graph .workspace,
 .panel-left.panel-two-piece-custom-sewbej .workspace-graph .workspace,
 .panel-left.panel-two-piece-mint-y-dark-sewbej .workspace-graph .workspace,
 .panel-left.panel-two-piece-semabe-azure-sewbej .workspace-graph .workspace,
@@ -710,7 +1002,7 @@
 .panel-left.panel-two-piece-semabe-mint-sewbej .workspace-graph .workspace,
 .panel-left.panel-two-piece-semabe-nordic-sewbej .workspace-graph .workspace,
 .panel-left.panel-two-piece-semabe-violet-sewbej .workspace-graph .workspace,
-.panel-left.panel-dock-mint-y-sewbej .workspace-graph .workspace,
+.panel-left.panel-dock-mint-y-light-sewbej .workspace-graph .workspace,
 .panel-left.panel-dock-custom-sewbej .workspace-graph .workspace,
 .panel-left.panel-dock-mint-y-dark-sewbej .workspace-graph .workspace,
 .panel-left.panel-dock-semabe-azure-sewbej .workspace-graph .workspace,
@@ -722,7 +1014,7 @@
 .panel-left.panel-dock-semabe-mint-sewbej .workspace-graph .workspace,
 .panel-left.panel-dock-semabe-nordic-sewbej .workspace-graph .workspace,
 .panel-left.panel-dock-semabe-violet-sewbej .workspace-graph .workspace,
-.panel-left.panel-normal-mint-y-sewbej .workspace-graph .workspace,
+.panel-left.panel-normal-mint-y-light-sewbej .workspace-graph .workspace,
 .panel-left.panel-normal-custom-sewbej .workspace-graph .workspace,
 .panel-left.panel-normal-mint-y-dark-sewbej .workspace-graph .workspace,
 .panel-left.panel-normal-semabe-azure-sewbej .workspace-graph .workspace,
@@ -733,14 +1025,30 @@
 .panel-left.panel-normal-semabe-steel-sewbej .workspace-graph .workspace,
 .panel-left.panel-normal-semabe-mint-sewbej .workspace-graph .workspace,
 .panel-left.panel-normal-semabe-nordic-sewbej .workspace-graph .workspace,
-.panel-left.panel-normal-semabe-violet-sewbej .workspace-graph .workspace {
+.panel-left.panel-normal-semabe-violet-sewbej .workspace-graph .workspace,
+.panel-left.panel-three-piece-plexi-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-two-piece-plexi-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-dock-plexi-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-normal-plexi-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-three-piece-tempered-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-two-piece-tempered-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-dock-tempered-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-normal-tempered-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-three-piece-pane-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-two-piece-pane-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-dock-pane-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-normal-pane-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-dock-oxygen-predefined-sewbej .workspace-graph .workspace,
+.panel-left.panel-normal-oxygen-predefined-sewbej .workspace-graph .workspace {
     border-radius:
-          /*border-radius-applet*/
+           /*border-radius-applet*/
     ;
     padding: 3px
 }
 
-.panel-left.panel-three-piece-mint-y-sewbej .applet-box,
+.panel-left.panel-three-piece-mint-y-light-sewbej .applet-box,
 .panel-left.panel-three-piece-custom-sewbej .applet-box,
 .panel-left.panel-three-piece-mint-y-dark-sewbej .applet-box,
 .panel-left.panel-three-piece-semabe-azure-sewbej .applet-box,
@@ -752,7 +1060,7 @@
 .panel-left.panel-three-piece-semabe-mint-sewbej .applet-box,
 .panel-left.panel-three-piece-semabe-nordic-sewbej .applet-box,
 .panel-left.panel-three-piece-semabe-violet-sewbej .applet-box,
-.panel-left.panel-three-piece-mint-y-sewbej .grouped-window-list-item-box,
+.panel-left.panel-three-piece-mint-y-light-sewbej .grouped-window-list-item-box,
 .panel-left.panel-three-piece-custom-sewbej .grouped-window-list-item-box,
 .panel-left.panel-three-piece-mint-y-dark-sewbej .grouped-window-list-item-box,
 .panel-left.panel-three-piece-semabe-azure-sewbej .grouped-window-list-item-box,
@@ -764,7 +1072,7 @@
 .panel-left.panel-three-piece-semabe-mint-sewbej .grouped-window-list-item-box,
 .panel-left.panel-three-piece-semabe-nordic-sewbej .grouped-window-list-item-box,
 .panel-left.panel-three-piece-semabe-violet-sewbej .grouped-window-list-item-box,
-.panel-left.panel-three-piece-mint-y-sewbej .window-list-item-box,
+.panel-left.panel-three-piece-mint-y-light-sewbej .window-list-item-box,
 .panel-left.panel-three-piece-custom-sewbej .window-list-item-box,
 .panel-left.panel-three-piece-mint-y-dark-sewbej .window-list-item-box,
 .panel-left.panel-three-piece-semabe-azure-sewbej .window-list-item-box,
@@ -776,7 +1084,7 @@
 .panel-left.panel-three-piece-semabe-mint-sewbej .window-list-item-box,
 .panel-left.panel-three-piece-semabe-nordic-sewbej .window-list-item-box,
 .panel-left.panel-three-piece-semabe-violet-sewbej .window-list-item-box,
-.panel-left.panel-two-piece-mint-y-sewbej .applet-box,
+.panel-left.panel-two-piece-mint-y-light-sewbej .applet-box,
 .panel-left.panel-two-piece-custom-sewbej .applet-box,
 .panel-left.panel-two-piece-mint-y-dark-sewbej .applet-box,
 .panel-left.panel-two-piece-semabe-azure-sewbej .applet-box,
@@ -788,7 +1096,7 @@
 .panel-left.panel-two-piece-semabe-mint-sewbej .applet-box,
 .panel-left.panel-two-piece-semabe-nordic-sewbej .applet-box,
 .panel-left.panel-two-piece-semabe-violet-sewbej .applet-box,
-.panel-left.panel-two-piece-mint-y-sewbej .grouped-window-list-item-box,
+.panel-left.panel-two-piece-mint-y-light-sewbej .grouped-window-list-item-box,
 .panel-left.panel-two-piece-custom-sewbej .grouped-window-list-item-box,
 .panel-left.panel-two-piece-mint-y-dark-sewbej .grouped-window-list-item-box,
 .panel-left.panel-two-piece-semabe-azure-sewbej .grouped-window-list-item-box,
@@ -800,7 +1108,7 @@
 .panel-left.panel-two-piece-semabe-mint-sewbej .grouped-window-list-item-box,
 .panel-left.panel-two-piece-semabe-nordic-sewbej .grouped-window-list-item-box,
 .panel-left.panel-two-piece-semabe-violet-sewbej .grouped-window-list-item-box,
-.panel-left.panel-two-piece-mint-y-sewbej .window-list-item-box,
+.panel-left.panel-two-piece-mint-y-light-sewbej .window-list-item-box,
 .panel-left.panel-two-piece-custom-sewbej .window-list-item-box,
 .panel-left.panel-two-piece-mint-y-dark-sewbej .window-list-item-box,
 .panel-left.panel-two-piece-semabe-azure-sewbej .window-list-item-box,
@@ -812,7 +1120,7 @@
 .panel-left.panel-two-piece-semabe-mint-sewbej .window-list-item-box,
 .panel-left.panel-two-piece-semabe-nordic-sewbej .window-list-item-box,
 .panel-left.panel-two-piece-semabe-violet-sewbej .window-list-item-box,
-.panel-left.panel-dock-mint-y-sewbej .applet-box,
+.panel-left.panel-dock-mint-y-light-sewbej .applet-box,
 .panel-left.panel-dock-custom-sewbej .applet-box,
 .panel-left.panel-dock-mint-y-dark-sewbej .applet-box,
 .panel-left.panel-dock-semabe-azure-sewbej .applet-box,
@@ -824,7 +1132,7 @@
 .panel-left.panel-dock-semabe-mint-sewbej .applet-box,
 .panel-left.panel-dock-semabe-nordic-sewbej .applet-box,
 .panel-left.panel-dock-semabe-violet-sewbej .applet-box,
-.panel-left.panel-dock-mint-y-sewbej .grouped-window-list-item-box,
+.panel-left.panel-dock-mint-y-light-sewbej .grouped-window-list-item-box,
 .panel-left.panel-dock-custom-sewbej .grouped-window-list-item-box,
 .panel-left.panel-dock-mint-y-dark-sewbej .grouped-window-list-item-box,
 .panel-left.panel-dock-semabe-azure-sewbej .grouped-window-list-item-box,
@@ -836,7 +1144,7 @@
 .panel-left.panel-dock-semabe-mint-sewbej .grouped-window-list-item-box,
 .panel-left.panel-dock-semabe-nordic-sewbej .grouped-window-list-item-box,
 .panel-left.panel-dock-semabe-violet-sewbej .grouped-window-list-item-box,
-.panel-left.panel-dock-mint-y-sewbej .window-list-item-box,
+.panel-left.panel-dock-mint-y-light-sewbej .window-list-item-box,
 .panel-left.panel-dock-custom-sewbej .window-list-item-box,
 .panel-left.panel-dock-mint-y-dark-sewbej .window-list-item-box,
 .panel-left.panel-dock-semabe-azure-sewbej .window-list-item-box,
@@ -848,7 +1156,7 @@
 .panel-left.panel-dock-semabe-mint-sewbej .window-list-item-box,
 .panel-left.panel-dock-semabe-nordic-sewbej .window-list-item-box,
 .panel-left.panel-dock-semabe-violet-sewbej .window-list-item-box,
-.panel-left.panel-normal-mint-y-sewbej .applet-box,
+.panel-left.panel-normal-mint-y-light-sewbej .applet-box,
 .panel-left.panel-normal-custom-sewbej .applet-box,
 .panel-left.panel-normal-mint-y-dark-sewbej .applet-box,
 .panel-left.panel-normal-semabe-azure-sewbej .applet-box,
@@ -860,7 +1168,7 @@
 .panel-left.panel-normal-semabe-mint-sewbej .applet-box,
 .panel-left.panel-normal-semabe-nordic-sewbej .applet-box,
 .panel-left.panel-normal-semabe-violet-sewbej .applet-box,
-.panel-left.panel-normal-mint-y-sewbej .grouped-window-list-item-box,
+.panel-left.panel-normal-mint-y-light-sewbej .grouped-window-list-item-box,
 .panel-left.panel-normal-custom-sewbej .grouped-window-list-item-box,
 .panel-left.panel-normal-mint-y-dark-sewbej .grouped-window-list-item-box,
 .panel-left.panel-normal-semabe-azure-sewbej .grouped-window-list-item-box,
@@ -872,7 +1180,7 @@
 .panel-left.panel-normal-semabe-mint-sewbej .grouped-window-list-item-box,
 .panel-left.panel-normal-semabe-nordic-sewbej .grouped-window-list-item-box,
 .panel-left.panel-normal-semabe-violet-sewbej .grouped-window-list-item-box,
-.panel-left.panel-normal-mint-y-sewbej .window-list-item-box,
+.panel-left.panel-normal-mint-y-light-sewbej .window-list-item-box,
 .panel-left.panel-normal-custom-sewbej .window-list-item-box,
 .panel-left.panel-normal-mint-y-dark-sewbej .window-list-item-box,
 .panel-left.panel-normal-semabe-azure-sewbej .window-list-item-box,
@@ -883,26 +1191,74 @@
 .panel-left.panel-normal-semabe-steel-sewbej .window-list-item-box,
 .panel-left.panel-normal-semabe-mint-sewbej .window-list-item-box,
 .panel-left.panel-normal-semabe-nordic-sewbej .window-list-item-box,
-.panel-left.panel-normal-semabe-violet-sewbej .window-list-item-box {
+.panel-left.panel-normal-semabe-violet-sewbej .window-list-item-box,
+.panel-left.panel-three-piece-plexi-predefined-sewbej .applet-box,
+.panel-left.panel-three-piece-plexi-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-three-piece-plexi-predefined-sewbej .window-list-item-box,
+.panel-left.panel-two-piece-plexi-predefined-sewbej .applet-box,
+.panel-left.panel-two-piece-plexi-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-two-piece-plexi-predefined-sewbej .window-list-item-box,
+.panel-left.panel-dock-plexi-predefined-sewbej .applet-box,
+.panel-left.panel-dock-plexi-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-dock-plexi-predefined-sewbej .window-list-item-box,
+.panel-left.panel-normal-plexi-predefined-sewbej .applet-box,
+.panel-left.panel-normal-plexi-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-normal-plexi-predefined-sewbej .window-list-item-box ,
+.panel-left.panel-three-piece-tempered-predefined-sewbej .applet-box,
+.panel-left.panel-three-piece-tempered-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-three-piece-tempered-predefined-sewbej .window-list-item-box,
+.panel-left.panel-two-piece-tempered-predefined-sewbej .applet-box,
+.panel-left.panel-two-piece-tempered-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-two-piece-tempered-predefined-sewbej .window-list-item-box,
+.panel-left.panel-dock-tempered-predefined-sewbej .applet-box,
+.panel-left.panel-dock-tempered-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-dock-tempered-predefined-sewbej .window-list-item-box,
+.panel-left.panel-normal-tempered-predefined-sewbej .applet-box,
+.panel-left.panel-normal-tempered-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-normal-tempered-predefined-sewbej .window-list-item-box ,
+.panel-left.panel-three-piece-pane-predefined-sewbej .applet-box,
+.panel-left.panel-three-piece-pane-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-three-piece-pane-predefined-sewbej .window-list-item-box,
+.panel-left.panel-two-piece-pane-predefined-sewbej .applet-box,
+.panel-left.panel-two-piece-pane-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-two-piece-pane-predefined-sewbej .window-list-item-box,
+.panel-left.panel-dock-pane-predefined-sewbej .applet-box,
+.panel-left.panel-dock-pane-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-dock-pane-predefined-sewbej .window-list-item-box,
+.panel-left.panel-normal-pane-predefined-sewbej .applet-box,
+.panel-left.panel-normal-pane-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-normal-pane-predefined-sewbej .window-list-item-box ,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej .applet-box,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-three-piece-oxygen-predefined-sewbej .window-list-item-box,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej .applet-box,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-two-piece-oxygen-predefined-sewbej .window-list-item-box,
+.panel-left.panel-dock-oxygen-predefined-sewbej .applet-box,
+.panel-left.panel-dock-oxygen-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-dock-oxygen-predefined-sewbej .window-list-item-box,
+.panel-left.panel-normal-oxygen-predefined-sewbej .applet-box,
+.panel-left.panel-normal-oxygen-predefined-sewbej .grouped-window-list-item-box,
+.panel-left.panel-normal-oxygen-predefined-sewbej .window-list-item-box {
     border-radius:
-         /*border-radius-applet*/
+           /*border-radius-applet*/
     ;
     padding-top:
-         /*padding-applet*/
+           /*padding-applet*/
     ;
     padding-bottom:
-         /*padding-applet*/
+           /*padding-applet*/
     ;
     margin-left:
-         /*margin-applet*/
+           /*margin-applet*/
     ;
     margin-right:
-         /*margin-applet*/
+           /*margin-applet*/
     ;
     margin-top:
-         /*vertical-margin-applet*/
+           /*vertical-margin-applet*/
     ;
     margin-bottom:
-         /*vertical-margin-applet*/
+           /*vertical-margin-applet*/
     ;
 }
