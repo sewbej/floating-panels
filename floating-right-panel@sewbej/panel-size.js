@@ -27,6 +27,7 @@ let maximizedCountByMonitor = {};         // monitor index -> count of max/tiled
 
 // signal manager
 let _signals = null;
+let shouldDeferPanelHeights = null;
 
 /* -------------------------------------------------------
    PUBLIC API
@@ -35,7 +36,6 @@ let _signals = null;
 function init(settingsObject) {
     settings = new Gio.Settings({ schema: "org.cinnamon" });
     
-    // Jeśli przekazano instancję ustawień z extension.js, przypisujemy ją
     if (settingsObject) {
         extSettings = settingsObject;
     }
@@ -48,7 +48,8 @@ function setPanelHeight(value) {
         panelHeightPercent = 0;
 }
 
-function enable() {
+function enable(shouldDefer = null) {
+    shouldDeferPanelHeights = shouldDefer;
     if (_signals) {
         _signals.disconnectAllSignals();
     }
@@ -70,6 +71,7 @@ function enable() {
 }
 
 function disable() {
+    shouldDeferPanelHeights = null;
     if (_signals) {
         _signals.disconnectAllSignals();
         _signals = null;
@@ -562,8 +564,25 @@ function getGapValue() {
     return 8;
 }
 
+function getMaximizedPanelHeight(originalHeight, gap, percent = panelHeightPercent) {
+    const minH = 21 + gap;
+    const t = minH + (originalHeight - minH) * (percent / 100) - (gap + 1);
+    return Math.max(MIN_SIZE, Math.round(t));
+}
+
+function getFloatInExtraGap(panelId) {
+    const originalHeight = originalHeightsMap[panelId];
+    if (!Number.isFinite(originalHeight))
+        return 0;
+
+    const gap = getGapValue();
+    const heightAt100 = getMaximizedPanelHeight(originalHeight, gap, 100);
+    const currentHeight = getMaximizedPanelHeight(originalHeight, gap);
+    return Math.max(0, heightAt100 - currentHeight);
+}
+
 function updatePanelHeights() {
-    if (!originalHeightsMap || !Object.keys(originalHeightsMap).length)
+    if (shouldDeferPanelHeights?.() || !originalHeightsMap || !Object.keys(originalHeightsMap).length)
         return;
 
     assignPanelsToMonitors();
@@ -616,7 +635,7 @@ function updatePanelHeights() {
             const maxH = orig;
 
             const t = minH + (maxH - minH) * (panelHeightPercent / 100) - (gap + 1);
-            target   = Math.max(MIN_SIZE, Math.round(t));
+            target = getMaximizedPanelHeight(originalHeightsMap[id], gap);
         } else {
             target = originalHeightsMap[id];
         }
