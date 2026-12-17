@@ -11,9 +11,9 @@
       "title": "Appearance",
       "sections": [
         "section-panel-appearance",
-"section-panel-appearance-custom",
-"section-panel-appearance-mint-y",
-"section-panel-appearance-semabe",
+        "section-panel-appearance-custom",
+        "section-panel-appearance-mint-y",
+        "section-panel-appearance-semabe",
         "section-applets-appearance"
       ]
     },
@@ -29,7 +29,8 @@
       "type": "page",
       "title": "About",
       "sections": [
-        "section-about"
+        "section-about",
+        "section-issues"
       ]
     },
     "section-panel-appearance": {
@@ -37,25 +38,24 @@
       "title": "Panel",
       "keys": [
         "panel-theme",
- "panel-theme-predefined-mint-y",
- "panel-theme-predefined-semabe",
- "panel-theme-predefined-oxygen",
- "panel-theme-predefined-pane",
- "panel-theme-predefined-plexi",
- "panel-theme-predefined-tempered",
+        "panel-theme-predefined-mint-y",
+        "panel-theme-predefined-semabe",
+        "panel-theme-predefined-oxygen",
+        "panel-theme-predefined-pane",
+        "panel-theme-predefined-plexi",
+        "panel-theme-predefined-tempered",
         "panel-style",
         "gap-size"
       ]
     },
     "section-panel-appearance-custom": {
       "type": "section",
-      "title": "Panel",
+      "title": "Additional custom settings",
     "dependency": "panel-theme=-custom",
       "keys": [
         "background-gradient-start",
         "background-gradient-end",
         "border-color",
-        "panel-style",
         "border-radius",
         "border-width",
         "panel-shadow"
@@ -123,6 +123,13 @@
         "website_btn",
         "issue_btn",
         "donate_btn"
+      ]
+    },
+    "section-issues": {
+      "type": "section",
+      "title": "Known issues",
+      "keys": [
+        "issues-label"
       ]
     }
   },
@@ -341,7 +348,7 @@
     "type": "scale",
     "description": "Gap size",
     "show-value": true,
-    "min": 4,
+    "min": 0,
     "max": 20,
     "step": 1,
     "default": 10
@@ -432,7 +439,11 @@
   },
   "about-label": {
     "type": "label",
-    "description": "Floating top panel\n\nVersion 3.3"
+    "description": "Floating top panel\n\nVersion 3.4"
+  },
+  "issues-label": {
+    "type": "label",
+    "description": "The applets “Grouped window list” and “Workspace switcher” have a issue with this extension. Install the modified versions (included in the archive)."
   },
   "website_btn": {
     "type": "button",
