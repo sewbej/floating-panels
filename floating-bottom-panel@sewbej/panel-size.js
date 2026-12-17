@@ -5,7 +5,7 @@ const Panel         = imports.ui.panel;
 const SignalManager = imports.misc.signalManager;
 
 /* -------------------------------------------------------
-   CONFIGURATION (BOTTOM PANEL)
+   CONFIGURATION (bottom PANEL)
 ------------------------------------------------------- */
 
 const TARGET_POS         = Panel.PanelLoc.bottom;
@@ -27,6 +27,7 @@ let maximizedCountByMonitor = {};         // monitor index -> count of max/tiled
 
 // signal manager
 let _signals = null;
+let shouldDeferPanelHeights = null;
 
 /* -------------------------------------------------------
    PUBLIC API
@@ -35,7 +36,6 @@ let _signals = null;
 function init(settingsObject) {
     settings = new Gio.Settings({ schema: "org.cinnamon" });
     
-    // Jeśli przekazano instancję ustawień z extension.js, przypisujemy ją
     if (settingsObject) {
         extSettings = settingsObject;
     }
@@ -48,7 +48,8 @@ function setPanelHeight(value) {
         panelHeightPercent = 0;
 }
 
-function enable() {
+function enable(shouldDefer = null) {
+    shouldDeferPanelHeights = shouldDefer;
     if (_signals) {
         _signals.disconnectAllSignals();
     }
@@ -70,6 +71,7 @@ function enable() {
 }
 
 function disable() {
+    shouldDeferPanelHeights = null;
     if (_signals) {
         _signals.disconnectAllSignals();
         _signals = null;
@@ -193,8 +195,8 @@ function onSizeChange(wm, actor, change) {
 
 function hookWindow(win) {
     try {
-        if (!win || win._fbpTrackedBottom) return;
-        win._fbpTrackedBottom = true;
+        if (!win || win._fbpTrackedbottom) return;
+        win._fbpTrackedbottom = true;
 
         _signals.connect(win, "notify::maximized-horizontally", () => {
             updateWindowTracking(win);
@@ -331,7 +333,7 @@ function updateWindowTracking(win) {
     try {
         if (!win) return;
 
-        const prev = win._fbpInfoBottom || { monitor: -1, isMax: false };
+        const prev = win._fbpInfobottom || { monitor: -1, isMax: false };
         const nowIsMax = isWindowMaximizedOrTiled(win);
         const nowMon   = getWindowMonitor(win);
 
@@ -344,7 +346,7 @@ function updateWindowTracking(win) {
         if (nowIsMax && nowMon >= 0)
             incMonitor(nowMon);
 
-        win._fbpInfoBottom = { monitor: nowMon, isMax: nowIsMax };
+        win._fbpInfobottom = { monitor: nowMon, isMax: nowIsMax };
 
     } catch (e) {
         // ignore
@@ -353,13 +355,13 @@ function updateWindowTracking(win) {
 
 function clearWindowTracking(win) {
     try {
-        if (!win || !win._fbpInfoBottom) return;
+        if (!win || !win._fbpInfobottom) return;
 
-        const info = win._fbpInfoBottom;
+        const info = win._fbpInfobottom;
         if (info.isMax && info.monitor >= 0)
             decMonitor(info.monitor);
 
-        delete win._fbpInfoBottom;
+        delete win._fbpInfobottom;
     } catch (e) {
         // ignore
     }
@@ -378,7 +380,7 @@ function rebuildMaximizedState() {
             const isMax = isWindowMaximizedOrTiled(win);
             const mon   = getWindowMonitor(win);
 
-            win._fbpInfoBottom = { monitor: mon, isMax };
+            win._fbpInfobottom = { monitor: mon, isMax };
 
             if (isMax && mon >= 0)
                 incMonitor(mon);
@@ -562,8 +564,25 @@ function getGapValue() {
     return 8;
 }
 
+function getMaximizedPanelHeight(originalHeight, gap, percent = panelHeightPercent) {
+    const minH = 21 + gap;
+    const t = minH + (originalHeight - minH) * (percent / 100) - (gap + 1);
+    return Math.max(MIN_SIZE, Math.round(t));
+}
+
+function getFloatInExtraGap(panelId) {
+    const originalHeight = originalHeightsMap[panelId];
+    if (!Number.isFinite(originalHeight))
+        return 0;
+
+    const gap = getGapValue();
+    const heightAt100 = getMaximizedPanelHeight(originalHeight, gap, 100);
+    const currentHeight = getMaximizedPanelHeight(originalHeight, gap);
+    return Math.max(0, heightAt100 - currentHeight);
+}
+
 function updatePanelHeights() {
-    if (!originalHeightsMap || !Object.keys(originalHeightsMap).length)
+    if (shouldDeferPanelHeights?.() || !originalHeightsMap || !Object.keys(originalHeightsMap).length)
         return;
 
     assignPanelsToMonitors();
@@ -616,7 +635,7 @@ function updatePanelHeights() {
             const maxH = orig;
 
             const t = minH + (maxH - minH) * (panelHeightPercent / 100) - (gap + 1);
-            target   = Math.max(MIN_SIZE, Math.round(t));
+            target = getMaximizedPanelHeight(originalHeightsMap[id], gap);
         } else {
             target = originalHeightsMap[id];
         }
