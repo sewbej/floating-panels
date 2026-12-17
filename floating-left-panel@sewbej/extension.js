@@ -3,6 +3,7 @@ const UUID = "floating-left-panel@sewbej";
 const Gettext = imports.gettext;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
+const Meta = imports.gi.Meta;
 const Main = imports.ui.main;
 const Panel = imports.ui.panel;
 const Settings = imports.ui.settings;
@@ -75,7 +76,8 @@ MyExtension.prototype = {
 		this.meta = meta;
 		
 		this._signals = new SignalManager.SignalManager(null);
-		
+		this._windowRestores = new Map();
+		this._panelHeightUpdateId = 0;
 		this._panel_status = new Map();
 		
 		this._panel_original_style = new Map();
@@ -170,6 +172,14 @@ MyExtension.prototype = {
 	// --------------------------------------------------
 	enable: function() {
 		this._update_filter();
+		if (this._signals) {
+			this._signals.disconnectAllSignals();
+			if (this.enablePanelSize && Meta.is_wayland_compositor()) {
+				// Run before the handlers that update the panel style and height.
+				this._signals.connect(global.window_manager, "size-change",
+					this._on_wayland_size_change, this);
+			}
+		}
 		
 		if (this.policy)
 			this.policy.enable();
@@ -178,11 +188,9 @@ MyExtension.prototype = {
 			PanelSize.setPanelHeight(this.panel_height);
 		
 		if (this.enablePanelSize && PanelSize && PanelSize.enable)
-			PanelSize.enable();
+			PanelSize.enable(() => this._windowRestores.size > 0 || this._panelHeightUpdateId !== 0);
 		
 		if (this._signals) {
-			this._signals.disconnectAllSignals();
-			
 			this._signals.connect(
 				Main.layoutManager,
 				"monitors-changed",
@@ -208,6 +216,10 @@ MyExtension.prototype = {
 	},
 	
 	disable: function() {
+		if (this._panelHeightUpdateId) {
+			GLib.source_remove(this._panelHeightUpdateId);
+			this._panelHeightUpdateId = 0;
+		}
 		this._stop_all_tweens();
 		Main.getPanels().forEach(p => {
 			this.set_floating(p, false, true);
@@ -224,6 +236,8 @@ MyExtension.prototype = {
 		
 		if (this._signals)
 			this._signals.disconnectAllSignals();
+		for (const cancelRestore of this._windowRestores.values())
+			cancelRestore();
 	},
 	
 	destroy: function() {
@@ -249,7 +263,87 @@ MyExtension.prototype = {
 	// --------------------------------------------------
 	// floating Logic
 	// --------------------------------------------------
+	_on_wayland_size_change: function(wm, actor, change) {
+		if (change !== Meta.SizeChange.UNMAXIMIZE)
+			return;
+		
+		const win = actor?.get_meta_window();
+		if (!win || this._windowRestores.has(win))
+			return;
+		
+		let idleId = 0;
+		let timeoutId = 0;
+		let transition = null;
+		let transitionId = 0;
+		const cancelRestore = () => {
+			this._windowRestores.delete(win);
+			win.disconnect(sizeChangedId);
+			win.disconnect(unmanagedId);
+			if (timeoutId)
+				GLib.source_remove(timeoutId);
+			if (idleId)
+				GLib.source_remove(idleId);
+			if (transitionId)
+				transition.disconnect(transitionId);
+		};
+		
+		const queuePanelUpdate = (waitForAnimation = false) => {
+			if (idleId)
+				GLib.source_remove(idleId);
+			// Cinnamon starts the actor's resize animation after MetaWindow::size-changed.
+			idleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+				idleId = 0;
+				if (waitForAnimation) {
+					transition = actor.get_transition("scale-x") || actor.get_transition("scale-y") ||
+						actor.get_transition("translation-x") || actor.get_transition("translation-y");
+					if (transition) {
+						transitionId = transition.connect("stopped", () => queuePanelUpdate());
+						return GLib.SOURCE_REMOVE;
+					}
+				}
+				cancelRestore();
+				if (this._windowRestores.size === 0) {
+					if (this._panelHeightUpdateId)
+						GLib.source_remove(this._panelHeightUpdateId);
+					
+					this._panelHeightUpdateId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 75, () => {
+						this._panelHeightUpdateId = 0;
+						if (this._windowRestores.size > 0)
+							return GLib.SOURCE_REMOVE;
+						
+						PanelSize.updatePanelHeights();
+						this._panel_tweens.forEach(tween => tween.startPending?.());
+						return GLib.SOURCE_REMOVE;
+					});
+					
+					this.on_state_change(-1);
+				}
+				return GLib.SOURCE_REMOVE;
+			});
+		};
+		
+		const sizeChangedId = win.connect("size-changed", () => {
+			if (!timeoutId)
+				return;
+			GLib.source_remove(timeoutId);
+			timeoutId = 0;
+			queuePanelUpdate(true);
+		});
+		const unmanagedId = win.connect("unmanaged", () => queuePanelUpdate());
+		this._windowRestores.set(win, cancelRestore);
+		
+		// A client can keep the same size or fail to respond.
+		timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
+			timeoutId = 0;
+			queuePanelUpdate();
+			return GLib.SOURCE_REMOVE;
+		});
+	},
+	
 	on_state_change: function(monitor) {
+		if (this._windowRestores.size > 0)
+			return;
+		
 		this._filter.for_each_panel(panel => {
 			this.set_floating(
 				panel,
@@ -258,7 +352,7 @@ MyExtension.prototype = {
 		}, monitor);
 	},
 	
-	_gap_style: function(gap, exiting, gap2, gapB) {
+	_gap_style: function(gap, exiting, gap2, gapB, ExtraGapAnim = 1) {
 		const full = Number(this.gapSize) || 0;
 		
 		if (!this.enableAnimation || !this.enablePanelSize) {
@@ -272,7 +366,7 @@ MyExtension.prototype = {
 		const exitPad = EXIT_PADDING[this.panel_theme] ?? 0;
 		const exitPadSide = EXIT_PADDING_SIDE[this.panel_theme] ?? 0;
 		const left = exiting ? exitPad : gap;
-		const right = exiting ? exitPad : Math.max(0, full - detachmentGap);
+		const right = exiting ? exitPad : Math.round(Math.max(0, full - Math.max(0, detachmentGap)) * ExtraGapAnim);
 		const paddingmargin = exiting ? `
         padding-top:${exitPadSide}px;
         padding-left:${left}px;
@@ -281,7 +375,7 @@ MyExtension.prototype = {
         margin-top:${side}px;
         margin-bottom:${side}px;
         ` : `
-        padding:${side}px${right}px${side}px${left}px;`;
+        padding:${side}px ${right}px ${side}px ${left}px;`;
 		return paddingmargin
 	},
 	
@@ -349,6 +443,8 @@ MyExtension.prototype = {
 		
 		const splitElastic = !exiting && this.easing_in === "elastic";
 		const splitDetachment = !exiting && this.easing_in === "detachment";
+		const panelExtraGap = !exiting ? (PanelSize.getFloatInExtraGap?.(id) ?? 0) : 0;
+		const ExtraGapAnim = to > 0 ? 1 + panelExtraGap / to : 1;
 		
 		const state = {
 			gap: from,
@@ -357,18 +453,16 @@ MyExtension.prototype = {
 			splitElastic: splitElastic,
 			exiting: exiting
 		};
+		
 		this._panel_tweens.set(id, state);
-		panel.actor.set_style(this._gap_style(from, exiting, from, from));
+		panel.actor.set_style(this._gap_style(from, exiting, from, from, ExtraGapAnim));
 		
 		const apply = () => {
 			const g = Math.max(0, Math.round(state.gap));
-			const g2 = state.splitElastic ?
-				Math.max(0, Math.round(state.gap2)) :
-				g;
-			const gb = splitDetachment ?
-				Math.max(0, Math.round(state.gapB)) :
-				g;
-			panel.actor.set_style(this._gap_style(g, exiting, g2, gb));
+			const g2 = state.splitElastic ? Math.max(0, Math.round(state.gap2)) : g;
+			const gb = splitDetachment ? state.gapB : state.gap;
+			
+			panel.actor.set_style(this._gap_style(g, exiting, g2, gb, ExtraGapAnim));
 		};
 		
 		if (splitElastic) {
@@ -406,6 +500,7 @@ MyExtension.prototype = {
 		
 		panel.actor.remove_style_class_name(this._classname);
 		panel.actor.remove_style_class_name("floating-sewbej");
+		panel.actor.remove_style_class_name("floating-sewbej-applet");
 		
 		if (this._panel_original_style.has(id)) {
 			const originalStyle =
@@ -425,12 +520,8 @@ MyExtension.prototype = {
 	
 	set_floating: function(panel, floating, immediate) {
 		const id = panel.panelId;
-		
-		const currentStatus =
-			this._panel_status.get(id) === true;
-		
-		const hasOriginalStyle =
-			this._panel_original_style.has(id);
+		const currentStatus = this._panel_status.get(id) === true;
+		const hasOriginalStyle = this._panel_original_style.has(id);
 		
 		if (!floating && !currentStatus && !hasOriginalStyle)
 			return;
@@ -443,10 +534,7 @@ MyExtension.prototype = {
 			}
 			
 			if (!hasOriginalStyle) {
-				this._panel_original_style.set(
-					id,
-					panel.actor.get_style()
-				);
+				this._panel_original_style.set(id, panel.actor.get_style());
 			}
 			
 			panel.actor.add_style_class_name(this._classname);
@@ -454,10 +542,24 @@ MyExtension.prototype = {
 			this._panel_status.set(id, true);
 			
 			const from = this._stop_tween(id) ?? 0;
-			this._animate_gap(panel, from, this.gapSize, false, null);
+			const start = () => {
+				panel.actor.add_style_class_name("floating-sewbej-applet");
+				this._animate_gap(panel, from, this.gapSize, false, null);
+			};
+			
+			if (this._panelHeightUpdateId) {
+				this._panel_tweens.set(id, {
+					gap: from,
+					startPending: start
+				});
+				return;
+			}
+			
+			start();
 			return;
 		}
 		
+		panel.actor.remove_style_class_name("floating-sewbej-applet");
 		const running = this._panel_tweens.get(id);
 		
 		if (immediate) {

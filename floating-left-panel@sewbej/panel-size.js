@@ -5,7 +5,7 @@ const Panel         = imports.ui.panel;
 const SignalManager = imports.misc.signalManager;
 
 /* -------------------------------------------------------
-   CONFIGURATION (Left PANEL)
+   CONFIGURATION (left PANEL)
 ------------------------------------------------------- */
 
 const TARGET_POS         = Panel.PanelLoc.left;
@@ -18,7 +18,7 @@ let panelHeightPercent = 7;
 // GSettings and runtime state
 let settings          = null;
 let extSettings       = null;
-let originalHeightsMap = {};   // panelId -> original "100%" height (Left panels only)
+let originalHeightsMap = {};   // panelId -> original "100%" height (left panels only)
 let panelMonitorMap    = {};   // panelId -> monitor index
 
 // maximized / tiled tracking per monitor
@@ -27,6 +27,7 @@ let maximizedCountByMonitor = {};         // monitor index -> count of max/tiled
 
 // signal manager
 let _signals = null;
+let shouldDeferPanelHeights = null;
 
 /* -------------------------------------------------------
    PUBLIC API
@@ -35,7 +36,6 @@ let _signals = null;
 function init(settingsObject) {
     settings = new Gio.Settings({ schema: "org.cinnamon" });
     
-    // Jeśli przekazano instancję ustawień z extension.js, przypisujemy ją
     if (settingsObject) {
         extSettings = settingsObject;
     }
@@ -48,13 +48,14 @@ function setPanelHeight(value) {
         panelHeightPercent = 0;
 }
 
-function enable() {
+function enable(shouldDefer = null) {
+    shouldDeferPanelHeights = shouldDefer;
     if (_signals) {
         _signals.disconnectAllSignals();
     }
     _signals = new SignalManager.SignalManager(null);
 
-    // read original Left panel heights and assign them to monitors
+    // read original left panel heights and assign them to monitors
     readOriginalHeights();
     assignPanelsToMonitors();
 
@@ -70,12 +71,13 @@ function enable() {
 }
 
 function disable() {
+    shouldDeferPanelHeights = null;
     if (_signals) {
         _signals.disconnectAllSignals();
         _signals = null;
     }
 
-    // restore original heights of Left panels
+    // restore original heights of left panels
     restoreOriginalHeights();
 
     originalHeightsMap       = {};
@@ -193,8 +195,8 @@ function onSizeChange(wm, actor, change) {
 
 function hookWindow(win) {
     try {
-        if (!win || win._fbpTrackedLeft) return;
-        win._fbpTrackedLeft = true;
+        if (!win || win._fbpTrackedleft) return;
+        win._fbpTrackedleft = true;
 
         _signals.connect(win, "notify::maximized-horizontally", () => {
             updateWindowTracking(win);
@@ -331,7 +333,7 @@ function updateWindowTracking(win) {
     try {
         if (!win) return;
 
-        const prev = win._fbpInfoLeft || { monitor: -1, isMax: false };
+        const prev = win._fbpInfoleft || { monitor: -1, isMax: false };
         const nowIsMax = isWindowMaximizedOrTiled(win);
         const nowMon   = getWindowMonitor(win);
 
@@ -344,7 +346,7 @@ function updateWindowTracking(win) {
         if (nowIsMax && nowMon >= 0)
             incMonitor(nowMon);
 
-        win._fbpInfoLeft = { monitor: nowMon, isMax: nowIsMax };
+        win._fbpInfoleft = { monitor: nowMon, isMax: nowIsMax };
 
     } catch (e) {
         // ignore
@@ -353,13 +355,13 @@ function updateWindowTracking(win) {
 
 function clearWindowTracking(win) {
     try {
-        if (!win || !win._fbpInfoLeft) return;
+        if (!win || !win._fbpInfoleft) return;
 
-        const info = win._fbpInfoLeft;
+        const info = win._fbpInfoleft;
         if (info.isMax && info.monitor >= 0)
             decMonitor(info.monitor);
 
-        delete win._fbpInfoLeft;
+        delete win._fbpInfoleft;
     } catch (e) {
         // ignore
     }
@@ -378,7 +380,7 @@ function rebuildMaximizedState() {
             const isMax = isWindowMaximizedOrTiled(win);
             const mon   = getWindowMonitor(win);
 
-            win._fbpInfoLeft = { monitor: mon, isMax };
+            win._fbpInfoleft = { monitor: mon, isMax };
 
             if (isMax && mon >= 0)
                 incMonitor(mon);
@@ -453,6 +455,7 @@ function assignPanelsToMonitors() {
 
             panelMonitorMap[id] = mon;
         } catch (e) {
+            // ignore
         }
     });
 }
@@ -489,7 +492,6 @@ function readOriginalHeights() {
 
             originalHeightsMap[id] = orig;
         } catch (e) {
-            // ignore
         }
     });
 }
@@ -562,8 +564,25 @@ function getGapValue() {
     return 8;
 }
 
+function getMaximizedPanelHeight(originalHeight, gap, percent = panelHeightPercent) {
+    const minH = 21 + gap;
+    const t = minH + (originalHeight - minH) * (percent / 100) - (gap + 1);
+    return Math.max(MIN_SIZE, Math.round(t));
+}
+
+function getFloatInExtraGap(panelId) {
+    const originalHeight = originalHeightsMap[panelId];
+    if (!Number.isFinite(originalHeight))
+        return 0;
+
+    const gap = getGapValue();
+    const heightAt100 = getMaximizedPanelHeight(originalHeight, gap, 100);
+    const currentHeight = getMaximizedPanelHeight(originalHeight, gap);
+    return Math.max(0, heightAt100 - currentHeight);
+}
+
 function updatePanelHeights() {
-    if (!originalHeightsMap || !Object.keys(originalHeightsMap).length)
+    if (shouldDeferPanelHeights?.() || !originalHeightsMap || !Object.keys(originalHeightsMap).length)
         return;
 
     assignPanelsToMonitors();
@@ -601,7 +620,7 @@ function updatePanelHeights() {
 
     const gap = getGapValue();
 
-    // adjust only Left panels we manage
+    // adjust only left panels we manage
     for (let id in originalHeightsMap) {
         if (!originalHeightsMap.hasOwnProperty(id)) continue;
 
@@ -616,7 +635,7 @@ function updatePanelHeights() {
             const maxH = orig;
 
             const t = minH + (maxH - minH) * (panelHeightPercent / 100) - (gap + 1);
-            target   = Math.max(MIN_SIZE, Math.round(t));
+            target = getMaximizedPanelHeight(originalHeightsMap[id], gap);
         } else {
             target = originalHeightsMap[id];
         }
